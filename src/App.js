@@ -1,15 +1,15 @@
 import React, { useState } from "react";
 import { useEffect } from "react";
 
-import { Amplify } from "aws-amplify";
-import awsExports from "./aws-exports";
-import { generateClient } from "aws-amplify/api";
+import { apiClient } from "./amplify";
 import { createBet, updateBet, deleteBet } from "./graphql/mutations";
 import { listBets, listMatches } from "./graphql/queries";
 
-Amplify.configure(awsExports);
-
-const API = generateClient();
+const API = apiClient ?? {
+  graphql: () => Promise.reject(
+    new Error("Amplify backend is not configured. Run npm run sandbox.")
+  ),
+};
 
 const persons = ["Guy", "Arne", "Tomas"];
 const personse_extended = [...persons, "Extra1", "Extra2", "Extra3"];

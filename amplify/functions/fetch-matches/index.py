@@ -1,15 +1,15 @@
 import argparse
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
-TABLE_NAME = "Match-n55ieszborhcbbkshs6wjln3am-dev"
 API_URL = "https://api.spela.svenskaspel.se/draw/1/stryktipset/draws"
 LOCAL_OUTPUT_PATH = (
-    Path(__file__).resolve().parents[5] / "data" / "stryktipset_matches.json"
+    Path(__file__).resolve().parents[3] / "data" / "stryktipset_matches.json"
 )
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
@@ -148,6 +148,13 @@ def handler(event, context):
             "body": json.dumps({"error": "Provide a positive drawNumber in the Lambda event."}),
         }
 
+    table_name = os.environ.get("MATCH_TABLE_NAME")
+    if not table_name:
+        return {
+            "statusCode": 500,
+            "body": json.dumps({"error": "MATCH_TABLE_NAME is not configured."}),
+        }
+
     try:
         matches = get_matches(draw_number)
     except (HTTPError, URLError, TimeoutError, ValueError) as error:
@@ -160,7 +167,7 @@ def handler(event, context):
     import boto3
     from botocore.exceptions import BotoCoreError, ClientError
 
-    table = boto3.resource("dynamodb").Table(TABLE_NAME)
+    table = boto3.resource("dynamodb").Table(table_name)
     now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     results = []
     for match in matches:
