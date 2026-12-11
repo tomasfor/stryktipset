@@ -23,18 +23,14 @@ export const getMatch = /* GraphQL */ `
 `;
 export const listMatches = /* GraphQL */ `
   query ListMatches(
-    $id: ID
     $filter: ModelMatchFilterInput
     $limit: Int
     $nextToken: String
-    $sortDirection: ModelSortDirection
   ) {
     listMatches(
-      id: $id
       filter: $filter
       limit: $limit
       nextToken: $nextToken
-      sortDirection: $sortDirection
     ) {
       items {
         id
@@ -80,18 +76,14 @@ export const getBet = /* GraphQL */ `
 `;
 export const listBets = /* GraphQL */ `
   query ListBets(
-    $id: ID
     $filter: ModelBetFilterInput
     $limit: Int
     $nextToken: String
-    $sortDirection: ModelSortDirection
   ) {
     listBets(
-      id: $id
       filter: $filter
       limit: $limit
       nextToken: $nextToken
-      sortDirection: $sortDirection
     ) {
       items {
         id

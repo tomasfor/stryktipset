@@ -8,13 +8,21 @@ from urllib.request import Request, urlopen
 
 
 API_URL = "https://api.spela.svenskaspel.se/draw/1/stryktipset/draws"
-LOCAL_OUTPUT_PATH = (
-    Path(__file__).resolve().parents[3] / "data" / "stryktipset_matches.json"
-)
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
     "Accept": "application/json",
 }
+
+
+def get_local_output_path():
+    try:
+        return (
+            Path(__file__).resolve().parents[3]
+            / "data"
+            / "stryktipset_matches.json"
+        )
+    except IndexError:
+        return Path("/tmp") / "stryktipset_matches.json"
 
 
 def get_matches(draw_number):
@@ -95,8 +103,9 @@ def get_matches(draw_number):
 
 
 def save_matches_locally(draw_number, matches):
-    LOCAL_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    LOCAL_OUTPUT_PATH.write_text(
+    output_path = get_local_output_path()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
         json.dumps(
             {"drawNumber": draw_number, "matches": matches},
             ensure_ascii=False,
@@ -104,7 +113,7 @@ def save_matches_locally(draw_number, matches):
         ),
         encoding="utf-8",
     )
-    return LOCAL_OUTPUT_PATH
+    return output_path
 
 
 def main():

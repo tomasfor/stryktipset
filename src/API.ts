@@ -457,11 +457,9 @@ export type GetMatchQuery = {
 };
 
 export type ListMatchesQueryVariables = {
-  id?: string | null,
   filter?: ModelMatchFilterInput | null,
   limit?: number | null,
   nextToken?: string | null,
-  sortDirection?: ModelSortDirection | null,
 };
 
 export type ListMatchesQuery = {
@@ -512,11 +510,9 @@ export type GetBetQuery = {
 };
 
 export type ListBetsQueryVariables = {
-  id?: string | null,
   filter?: ModelBetFilterInput | null,
   limit?: number | null,
   nextToken?: string | null,
-  sortDirection?: ModelSortDirection | null,
 };
 
 export type ListBetsQuery = {
