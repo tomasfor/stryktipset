@@ -102,6 +102,28 @@ def get_matches(draw_number):
     return matches
 
 
+def get_current_draw_number():
+    request = Request(API_URL, headers=HEADERS)
+
+    with urlopen(request, timeout=20) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+
+    if not isinstance(payload, dict):
+        raise ValueError("Svenska Spel API response was not a JSON object.")
+
+    draws = payload.get("draws")
+    if not isinstance(draws, list) or not draws:
+        raise ValueError("Svenska Spel API response did not contain a current draw.")
+
+    draw_number = draws[0].get("drawNumber") if isinstance(draws[0], dict) else None
+    if isinstance(draw_number, bool) or not isinstance(draw_number, int):
+        raise ValueError("Current draw response did not contain a valid drawNumber.")
+    if draw_number <= 0:
+        raise ValueError("Current draw response contained a non-positive drawNumber.")
+
+    return draw_number
+
+
 def save_matches_locally(draw_number, matches):
     output_path = get_local_output_path()
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -136,6 +158,16 @@ def main():
 
 def handler(event, context):
     raw_draw_number = event.get("drawNumber") if isinstance(event, dict) else None
+    if raw_draw_number is None:
+        try:
+            raw_draw_number = get_current_draw_number()
+        except (HTTPError, URLError, TimeoutError, ValueError) as error:
+            print(f"Failed to resolve current draw: {error}")
+            return {
+                "statusCode": 502,
+                "body": json.dumps({"error": f"Could not resolve current draw: {error}"}),
+            }
+
     if isinstance(raw_draw_number, bool) or not isinstance(raw_draw_number, (int, str)):
         return {
             "statusCode": 400,
