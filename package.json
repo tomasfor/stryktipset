@@ -19,7 +19,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "sandbox": "ampx sandbox --outputs-out-dir src"
   },
   "eslintConfig": {
     "extends": [
@@ -40,9 +41,15 @@
     ]
   },
   "devDependencies": {
+    "@aws-amplify/backend": "^1.25.1",
+    "@aws-amplify/backend-cli": "^1.10.1",
     "autoprefixer": "^10.4.21",
+    "aws-cdk-lib": "^2.268.0",
     "baseline-browser-mapping": "^2.11.44",
+    "constructs": "^10.8.1",
     "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.13"
+    "tailwindcss": "^4.1.13",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
   }
 }
