@@ -355,6 +355,32 @@ export default function App() {
                   month: "short",
                 })}
               </p>
+              {((match.scoreHome !== undefined &&
+                match.scoreHome !== null &&
+                match.scoreAway !== undefined &&
+                match.scoreAway !== null) ||
+                match.status) && (
+                <div className="match-result" aria-label="Aktuellt matchresultat">
+                  {match.scoreHome !== undefined &&
+                    match.scoreHome !== null &&
+                    match.scoreAway !== undefined &&
+                    match.scoreAway !== null && (
+                    <strong>{match.scoreHome} – {match.scoreAway}</strong>
+                  )}
+                  {match.status && <span>{match.status}</span>}
+                  {match.updatedAt && (
+                    <small>
+                      Senast uppdaterat:{" "}
+                      {new Date(match.updatedAt).toLocaleString("sv-SE", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        day: "2-digit",
+                        month: "short",
+                      })}
+                    </small>
+                  )}
+                </div>
+              )}
               <div className="choice-group" role="group" aria-label={`Tips för ${match.home} mot ${match.away}`}>
                 {activeBetTab === "Gemensam" ? (
                   ["1", "X", "2"].map((choice) => (

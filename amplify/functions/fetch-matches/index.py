@@ -88,10 +88,8 @@ def get_matches(draw_number):
                 "roundId": event_number - 1,
                 "home": home,
                 "away": away,
-                "score": {
-                    "home": home_team.get("result"),
-                    "away": away_team.get("result"),
-                },
+                "scoreHome": home_team.get("result"),
+                "scoreAway": away_team.get("result"),
                 "status": match.get("status") or match.get("sportEventStatus"),
                 "datetime": match_start,
                 "week": week,

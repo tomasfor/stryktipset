@@ -9,6 +9,9 @@ const schema = a.schema({
       week: a.integer().required(),
       season: a.string().required(),
       roundId: a.integer().required(),
+      scoreHome: a.string(),
+      scoreAway: a.string(),
+      status: a.string(),
       bets: a.hasMany('Bet', 'matchId'),
     })
     .authorization((allow) => [allow.publicApiKey()]),

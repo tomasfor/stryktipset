@@ -40,6 +40,9 @@ export const listMatches = /* GraphQL */ `
         week
         season
         roundId
+        scoreHome
+        scoreAway
+        status
         createdAt
         updatedAt
         __typename
@@ -64,6 +67,9 @@ export const getBet = /* GraphQL */ `
         week
         season
         roundId
+        scoreHome
+        scoreAway
+        status
         createdAt
         updatedAt
         __typename

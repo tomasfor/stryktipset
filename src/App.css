@@ -243,6 +243,33 @@ h1 {
   text-transform: capitalize;
 }
 
+.match-result {
+  display: grid;
+  gap: 5px;
+  margin: -8px 0 22px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7f9f8;
+}
+
+.match-result strong {
+  color: var(--green-dark);
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+
+.match-result span {
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.match-result small {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .choice-group {
   justify-content: center;
 }
