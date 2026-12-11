@@ -1,38 +1,295 @@
-.App {
+:root {
+  --green: #176b4d;
+  --green-dark: #0f513a;
+  --green-light: #eaf5ef;
+  --ink: #17211c;
+  --muted: #52635a;
+  --line: #ccd8d1;
+  --surface: #ffffff;
+  --background: #f3f6f4;
+  --common-blue: #4a6287;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100% - 32px, 920px);
+  margin: 0 auto;
+  padding: 32px 0 56px;
+  color: var(--ink);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--green-dark);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  line-height: 1.05;
+}
+
+.week-summary {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.cost-card {
+  flex: 0 0 auto;
+  min-width: 170px;
+  padding: 18px 22px;
+  border: 2px solid var(--green);
+  border-radius: 16px;
+  background: var(--green-light);
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.cost-card span,
+.cost-card strong {
+  display: block;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.cost-card span {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.cost-card strong {
+  color: var(--green-dark);
+  font-size: 2rem;
+}
+
+.error-message {
+  padding: 16px 18px;
+  border: 2px solid #9d1c1c;
+  border-radius: 12px;
+  background: #fff1f1;
+  color: #821515;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.controls {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgba(23, 33, 28, 0.06);
+}
+
+.controls label {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.controls select {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 2px solid #78877f;
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.tab-group,
+.choice-group {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 12px;
+}
+
+.tab-group {
+  margin-top: 8px;
+}
+
+.tab-button,
+.choice-button {
+  min-height: 56px;
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  background: white;
+  color: var(--green-dark);
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 1.1rem;
+}
+
+.tab-button:hover,
+.choice-button:hover {
+  transform: translateY(-1px);
+}
+
+.tab-button.active,
+.choice-button.selected {
+  background: var(--green);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.tab-button.common-tab.active {
+  border-color: var(--common-blue);
+  background: var(--common-blue);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.tab-button:focus-visible,
+.choice-button:focus-visible,
+.controls select:focus-visible {
+  outline: 4px solid #ffbf47;
+  outline-offset: 3px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #e8eeeb;
+  color: #28372f;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-dot {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #1f2924;
+  border-radius: 50%;
+}
+
+.legend-dot.person {
+  background: var(--green);
+}
+
+.legend-dot.extra {
+  background: var(--common-blue);
+}
+
+.legend-dot.both {
+  background: #b91c1c;
+}
+
+.matches {
+  display: grid;
+  gap: 20px;
+}
+
+.match-card {
+  padding: 24px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 5px 18px rgba(23, 33, 28, 0.07);
+  text-align: center;
+}
+
+.match-number {
+  margin-bottom: 8px;
+  color: var(--green-dark);
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.match-card h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+  line-height: 1.25;
+}
+
+.match-time {
+  margin: 10px 0 22px;
+  color: var(--muted);
+  font-size: 1.1rem;
+  text-transform: capitalize;
+}
+
+.choice-group {
+  justify-content: center;
+}
+
+.choice-button {
+  flex: 1;
+  max-width: 150px;
+  padding: 12px 24px;
+  font-size: 1.45rem;
+}
+
+@media (max-width: 620px) {
+  .app-shell {
+    width: min(100% - 24px, 920px);
+    padding-top: 20px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .app-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cost-card {
+    width: 100%;
+  }
+
+  .controls {
+    padding: 18px;
+  }
+
+  .tab-group {
+    flex-direction: column;
+  }
+
+  .match-card {
+    padding: 20px 14px;
+  }
+
+  .choice-button {
+    min-width: 0;
+    padding: 12px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-button,
+  .choice-button {
+    transition: none;
   }
 }

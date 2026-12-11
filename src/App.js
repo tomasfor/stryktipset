@@ -1,6 +1,7 @@
 import React, { useCallback, useState } from "react";
 import { useEffect } from "react";
 
+import "./App.css";
 import { apiClient } from "./amplify";
 import { createBet, updateBet, deleteBet } from "./graphql/mutations";
 import { listBets, listMatches } from "./graphql/queries";
@@ -14,6 +15,21 @@ const API = apiClient ?? {
 const persons = ["Guy", "Tomas"];
 const personse_extended = [...persons, "Extra1", "Extra2", "Extra3"];
 let EXTRA_BET_INDEX = persons.length
+
+export const calculateCost = (matches, bets) => {
+  if (matches.length === 0) return 0;
+
+  return matches.reduce((totalCost, match) => {
+    const selections = new Set(
+      Object.values(bets[match.id] ?? {}).filter(
+        (choice) => choice === "1" || choice === "X" || choice === "2"
+      )
+    );
+
+    if (selections.size === 0) return 0;
+    return totalCost * Math.min(selections.size, 3);
+  }, 1);
+};
 
 const getCurrentWeekNumber = () => {
   const now = new Date();
@@ -38,7 +54,7 @@ export default function App() {
   const [weeks, setWeeks] = useState([]);
   const [selectedWeek, setSelectedWeek] = useState(null);
   const [loadError, setLoadError] = useState(null);
-  const [activeBetTab, setActiveBetTab] = useState("guy");
+  const [activeBetTab, setActiveBetTab] = useState("Guy");
 
   // Hämtar matcher för vald vecka
   const fetchMatches = async (weekObj) => {
@@ -239,148 +255,142 @@ export default function App() {
       return_value = { backgroundColor: "red", color: "white", fontWeight: "bold" }
     }
     else if (choice_extra_flag === 1) {
-      return_value = { backgroundColor: "blue", color: "white", fontWeight: "normal" }
+      return_value = { backgroundColor: "var(--common-blue)", color: "white", fontWeight: "normal" }
     }
     else if (choice_person_flag === 1) {
-      return_value = { backgroundColor: "green", color: "white", fontWeight: "normal" }
+      return_value = { backgroundColor: "var(--green)", color: "white", fontWeight: "normal" }
     }
 
     return return_value
   };
 
   const calc_cost = () => {
-    let totalCost = 1;
-
-    if (matches.length === 0) // special case.
-      totalCost = 0;
-
-    matches.forEach((match) => {
-      const matchBets = bets[match.id] || {};
-      let count = 0;
-
-      if (matchBets[3] !== undefined) {
-        if (matchBets[0] === '1') { count -= 1 }
-        else if (matchBets[1] === '1') { count -= 1 }
-        else if (matchBets[2] === '1') { count -= 1 }
-      }
-
-      if (matchBets[4] !== undefined) {
-        if (matchBets[0] === 'X') { count -= 1 }
-        else if (matchBets[1] === 'X') { count -= 1 }
-        else if (matchBets[2] === 'X') { count -= 1 }
-      }
-
-      if (matchBets[5] !== undefined) {
-        if (matchBets[0] === '2') { count -= 1 }
-        else if (matchBets[1] === '2') { count -= 1 }
-        else if (matchBets[2] === '2') { count -= 1 }
-      }
-
-
-      let selection = Object.values(matchBets)
-      let unique_selection = [...new Set(selection)]
-
-      const numSelections = unique_selection.length + count;
-
-      if (numSelections === 0) totalCost *= 0;
-      else if (numSelections === 1) totalCost *= 1;
-      else if (numSelections === 2) totalCost *= 2;
-      else if (numSelections >= 3) totalCost *= 3;
-    });
-    return totalCost;
-  };
-
-  const buttonStyle = {
-    minWidth: "60px",
-    margin: "2px",
-    padding: "10px",
-    fontSize: "18px",
-    fontWeight: "bold",
-    borderRadius: "8px",
-    border: "2px solid #276749",
-    cursor: "pointer",
-    transition: "all 0.2s",
+    return calculateCost(matches, bets);
   };
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1 style={{ fontSize: "32px", marginBottom: "20px", textAlign: "center" }}>
-        Stryktipset, <br /> Kostnad: {calc_cost()}<br />
-        {selectedWeek ? `Säsong: ${selectedWeek.season}, Vecka: ${selectedWeek.week}` : ""}
-      </h1>
+    <main className="app-shell">
+      <header className="app-header">
+        <div>
+          <p className="eyebrow">Stryktips för veckan</p>
+          <h1>Stryktipset</h1>
+          {selectedWeek && (
+            <p className="week-summary">
+              Säsong {selectedWeek.season} · Vecka {selectedWeek.week}
+            </p>
+          )}
+        </div>
+        <div className="cost-card" aria-label={`Total kostnad: ${calc_cost()} kronor`}>
+          <span>Total kostnad</span>
+          <strong>{calc_cost()} kr</strong>
+        </div>
+      </header>
+
       {loadError && (
-        <p role="alert" style={{ color: "#b00020", textAlign: "center" }}>
+        <p role="alert" className="error-message">
           {loadError}
         </p>
       )}
 
-      <select
-        style={{ fontSize: "20px", marginBottom: "20px", textAlign: "center" }}
-        value={selectedWeek ? `${selectedWeek.season}-W${selectedWeek.week}` : ""}
-        onChange={(e) => {
-          const [season, week] = e.target.value.split("-W");
-          setSelectedWeek({ season, week: parseInt(week, 10) });
-        }}
-      >
-        {weeks.reverse().map((w, i) => (
-          <option key={i} value={`${w.season}-W${w.week}`}>
-            {w.season}, vecka {w.week}
-          </option>
-        ))}
-      </select>
+      <section className="controls" aria-label="Inställningar för tips">
+        <label htmlFor="week-select">Välj vecka</label>
+        <select
+          id="week-select"
+          value={selectedWeek ? `${selectedWeek.season}-W${selectedWeek.week}` : ""}
+          onChange={(e) => {
+            const [season, week] = e.target.value.split("-W");
+            setSelectedWeek({ season, week: parseInt(week, 10) });
+          }}
+        >
+          {[...weeks].reverse().map((week) => (
+            <option
+              key={`${week.season}-${week.week}`}
+              value={`${week.season}-W${week.week}`}
+            >
+              Säsong {week.season}, vecka {week.week}
+            </option>
+          ))}
+        </select>
 
-      <div style={{ display: "flex", justifyContent: "center", gap: "10px", marginBottom: "20px" }}>
-        {["Tomas", "Guy", "Gemensam"].map((tab) => (
-          <button
-            key={tab}
-            type="button"
-            onClick={() => setActiveBetTab(tab)}
-            style={{
-              ...buttonStyle,
-              backgroundColor: activeBetTab === tab ? "#276749" : "white",
-              color: activeBetTab === tab ? "white" : "black",
-            }}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-
-      {matches.sort((a, b) => a.roundId - b.roundId) // Sort by roundId ascending
-.map((match) => (
-        <div key={match.id} style={{ padding: "20px", marginBottom: "20px", border: "2px solid #ccc", borderRadius: "16px", textAlign: "center", alignItems: "center" }}>
-          <div style={{ fontSize: "20px", marginBottom: "15px", fontWeight: "bold" }}>
-            {match.roundId}: {match.home} – {match.away}, {new Date(match.datetime).toLocaleString("sv-SE", {
-              weekday: "short",
-              hour: "2-digit",
-              minute: "2-digit",
-              day: "2-digit",
-              month: "short"
-            })}
-          </div>
-          {activeBetTab === "Gemensam" ? (
-            ["1", "X", "2"].map((choice) => (
-              <button key={choice} onClick={() => handleBet_extra(match.id, choice)} style={{ ...buttonStyle, ...isChosen(match.id, choice) }}>
-                {choice}
-              </button>
-            ))
-          ) : (
-            ["1", "X", "2"].map((choice) => {
-              const personIndex = persons.indexOf(activeBetTab);
-              return (
-                <button key={choice} onClick={() => handleBet(match.id, personIndex, choice)} style={{
-                  ...buttonStyle,
-                  backgroundColor: bets[match.id]?.[personIndex] === choice ? "#2f855a" : "white",
-                  color: bets[match.id]?.[personIndex] === choice ? "white" : "black",
-                  fontWeight: bets[match.id]?.[personIndex] === choice ? "bold" : "normal"
-                }}>
-                  {choice}
-                </button>
-              );
-            })
-          )}
+        <div className="tab-group" role="group" aria-label="Välj vem du tippar för">
+          {["Tomas", "Guy", "Gemensam"].map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              className={[
+                "tab-button",
+                activeBetTab === tab ? "active" : "",
+                tab === "Gemensam" ? "common-tab" : "",
+              ].filter(Boolean).join(" ")}
+              aria-pressed={activeBetTab === tab}
+              onClick={() => setActiveBetTab(tab)}
+            >
+              {tab}
+            </button>
+          ))}
         </div>
-      ))}
-    </div>
+      </section>
+
+      {activeBetTab === "Gemensam" && (
+        <div className="legend" aria-label="Förklaring av färger">
+          <span><i className="legend-dot person" />Personligt val</span>
+          <span><i className="legend-dot extra" />Gemensamt val</span>
+          <span><i className="legend-dot both" />Vald av båda</span>
+        </div>
+      )}
+
+      <section className="matches" aria-label="Matcher">
+        {[...matches]
+          .sort((a, b) => a.roundId - b.roundId)
+          .map((match) => (
+            <article key={match.id} className="match-card">
+              <div className="match-number">Match {match.roundId + 1}</div>
+              <h2>{match.home} – {match.away}</h2>
+              <p className="match-time">
+                {new Date(match.datetime).toLocaleString("sv-SE", {
+                  weekday: "long",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  day: "2-digit",
+                  month: "short",
+                })}
+              </p>
+              <div className="choice-group" role="group" aria-label={`Tips för ${match.home} mot ${match.away}`}>
+                {activeBetTab === "Gemensam" ? (
+                  ["1", "X", "2"].map((choice) => (
+                    <button
+                      key={choice}
+                      type="button"
+                      className="choice-button"
+                      aria-label={`Välj ${choice}`}
+                      onClick={() => handleBet_extra(match.id, choice)}
+                      style={isChosen(match.id, choice)}
+                    >
+                      {choice}
+                    </button>
+                  ))
+                ) : (
+                  ["1", "X", "2"].map((choice) => {
+                    const personIndex = persons.indexOf(activeBetTab);
+                    const selected = bets[match.id]?.[personIndex] === choice;
+                    return (
+                      <button
+                        key={choice}
+                        type="button"
+                        className={selected ? "choice-button selected" : "choice-button"}
+                        aria-pressed={selected}
+                        aria-label={`Välj ${choice}`}
+                        onClick={() => handleBet(match.id, personIndex, choice)}
+                      >
+                        {choice}
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            </article>
+          ))}
+      </section>
+    </main>
   );
 }
