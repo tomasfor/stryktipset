@@ -1,10 +1,8 @@
 import { Amplify } from 'aws-amplify';
 import { generateClient } from 'aws-amplify/api';
+import amplifyOutputsJson from './amplify_outputs.json';
 
-const outputModules = require.context('./', false, /^\.\/amplify_outputs\.json$/);
-const outputPath = outputModules.keys()[0];
-
-export const amplifyOutputs = outputPath ? outputModules(outputPath) : null;
+export const amplifyOutputs = amplifyOutputsJson;
 export const isAmplifyConfigured = Boolean(amplifyOutputs?.data?.url);
 
 if (isAmplifyConfigured) {
