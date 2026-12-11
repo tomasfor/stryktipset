@@ -1,0 +1,187 @@
+{
+  "drawNumber": 4982,
+  "matches": [
+    {
+      "id": "4982_1",
+      "roundId": 0,
+      "home": "Brentford",
+      "away": "Manchester City",
+      "score": {
+        "home": "1",
+        "away": "1"
+      },
+      "status": "Andra halvlek",
+      "datetime": "2026-12-05T21:00:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    },
+    {
+      "id": "4982_2",
+      "roundId": 1,
+      "home": "Manchester United",
+      "away": "Coventry",
+      "score": {
+        "home": "3",
+        "away": "1"
+      },
+      "status": "Slut",
+      "datetime": "2026-12-05T17:35:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    },
+    {
+      "id": "4982_3",
+      "roundId": 2,
+      "home": "Aston Villa",
+      "away": "Crystal Palace",
+      "score": {
+        "home": "3",
+        "away": "3"
+      },
+      "status": "Slut",
+      "datetime": "2026-12-05T16:00:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    },
+    {
+      "id": "4982_4",
+      "roundId": 3,
+      "home": "Leeds",
+      "away": "Ipswich",
+      "score": {
+        "home": "2",
+        "away": "1"
+      },
+      "status": "Slut",
+      "datetime": "2026-12-05T16:00:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    },
+    {
+      "id": "4982_5",
+      "roundId": 4,
+      "home": "Nottingham",
+      "away": "Brighton",
+      "score": {
+        "home": "0",
+        "away": "0"
+      },
+      "status": "Slut",
+      "datetime": "2026-12-05T18:30:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    },
+    {
+      "id": "4982_6",
+      "roundId": 5,
+      "home": "Bournemouth",
+      "away": "Hull",
+      "score": {
+        "home": "0",
+        "away": "2"
+      },
+      "status": "Slut",
+      "datetime": "2026-12-05T16:00:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    },
+    {
+      "id": "4982_7",
+      "roundId": 6,
+      "home": "Cardiff",
+      "away": "Lincoln",
+      "score": {
+        "home": "3",
+        "away": "2"
+      },
+      "status": "Slut",
+      "datetime": "2026-12-05T16:00:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    },
+    {
+      "id": "4982_8",
+      "roundId": 7,
+      "home": "Charlton",
+      "away": "Birmingham",
+      "score": {
+        "home": "2",
+        "away": "1"
+      },
+      "status": "Slut",
+      "datetime": "2026-12-05T16:00:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    },
+    {
+      "id": "4982_9",
+      "roundId": 8,
+      "home": "Norwich",
+      "away": "Wrexham",
+      "score": {
+        "home": "1",
+        "away": "1"
+      },
+      "status": "Slut",
+      "datetime": "2026-12-05T16:00:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    },
+    {
+      "id": "4982_10",
+      "roundId": 9,
+      "home": "Portsmouth",
+      "away": "West Bromwich",
+      "score": {
+        "home": "0",
+        "away": "2"
+      },
+      "status": "Slut",
+      "datetime": "2026-12-05T16:00:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    },
+    {
+      "id": "4982_11",
+      "roundId": 10,
+      "home": "Stoke",
+      "away": "Queens Park Rangers",
+      "score": {
+        "home": "1",
+        "away": "0"
+      },
+      "status": "Slut",
+      "datetime": "2026-12-05T16:00:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    },
+    {
+      "id": "4982_12",
+      "roundId": 11,
+      "home": "Wolverhampton",
+      "away": "Southampton",
+      "score": {
+        "home": "4",
+        "away": "1"
+      },
+      "status": "Slut",
+      "datetime": "2026-12-05T16:00:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    },
+    {
+      "id": "4982_13",
+      "roundId": 12,
+      "home": "Peterborough ",
+      "away": "Oxford",
+      "score": {
+        "home": "1",
+        "away": "1"
+      },
+      "status": "Slut",
+      "datetime": "2026-12-05T16:00:00+01:00",
+      "week": 49,
+      "season": "2026/27"
+    }
+  ]
+}

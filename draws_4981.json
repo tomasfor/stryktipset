@@ -1,0 +1,2053 @@
+{
+    "draw": {
+        "productName": "Stryktipset",
+        "seasonLastDraw": false,
+        "productId": 1,
+        "currentNetSale": "31315377,00",
+        "regCloseDescription": "Stryktipset v 48, stänger 2026-11-28 15:59",
+        "extraInfo": null,
+        "drawNumber": 4981,
+        "betIndex": 0,
+        "drawState": "Finalized",
+        "drawStateId": 20,
+        "regBetDisabled": "NotDisabled",
+        "regOpenTime": "2026-11-22T19:00:00+01:00",
+        "regCloseTime": "2026-11-28T15:59:00+01:00",
+        "cancelCloseTime": "2026-11-28T16:00:00+01:00",
+        "sport": {
+            "id": 1,
+            "type": 1,
+            "name": "Fotboll"
+        },
+        "drawComment": "Stryktipset v. 2026-48",
+        "bombenDrawNum": 991,
+        "relatedDraws": [
+            {
+                "productId": 23,
+                "drawNumber": 991,
+                "regCloseTime": "2026-11-28T15:59:00+01:00"
+            }
+        ],
+        "rowPrice": "1,00",
+        "fund": null,
+        "drawEvents": [
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "Ipswich - Aston V",
+                "extraInfo": null,
+                "eventNumber": 1,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99063,
+                    "matchStart": "2026-11-28T18:30:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T20:21:35+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 110,
+                            "type": "home",
+                            "name": "Ipswich",
+                            "result": "2",
+                            "shortName": "IPS",
+                            "mediumName": "Ipswich",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 84,
+                            "type": "away",
+                            "name": "Aston Villa",
+                            "result": "2",
+                            "shortName": "AST",
+                            "mediumName": "Aston V",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 1,
+                        "name": "Premier League",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "2",
+                            "away": "2"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "1",
+                            "away": "2"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "1",
+                            "away": "0"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "2",
+                            "away": "2"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "3,45",
+                    "x": "3,95",
+                    "two": "2,04"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,45"
+                            },
+                            "distribution": {
+                                "distribution": "19",
+                                "refDistribution": "19"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,95"
+                            },
+                            "distribution": {
+                                "distribution": "25",
+                                "refDistribution": "25"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "2,04"
+                            },
+                            "distribution": {
+                                "distribution": "56",
+                                "refDistribution": "56"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "19",
+                    "x": "25",
+                    "two": "56",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "19",
+                    "refX": "25",
+                    "refTwo": "56",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72221422"
+                    }
+                ]
+            },
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "Man Utd - Brentford",
+                "extraInfo": null,
+                "eventNumber": 2,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99032,
+                    "matchStart": "2026-11-28T16:00:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T17:52:48+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 85,
+                            "type": "home",
+                            "name": "Manchester United",
+                            "result": "0",
+                            "shortName": "MNU",
+                            "mediumName": "Man Utd",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 80,
+                            "type": "away",
+                            "name": "Brentford",
+                            "result": "4",
+                            "shortName": "BRE",
+                            "mediumName": "Brentford",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 1,
+                        "name": "Premier League",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "0",
+                            "away": "4"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "0",
+                            "away": "2"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "0",
+                            "away": "2"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "0",
+                            "away": "4"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "2,00",
+                    "x": "3,95",
+                    "two": "3,55"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "2,00"
+                            },
+                            "distribution": {
+                                "distribution": "46",
+                                "refDistribution": "46"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,95"
+                            },
+                            "distribution": {
+                                "distribution": "24",
+                                "refDistribution": "24"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,55"
+                            },
+                            "distribution": {
+                                "distribution": "30",
+                                "refDistribution": "30"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "46",
+                    "x": "24",
+                    "two": "30",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "46",
+                    "refX": "24",
+                    "refTwo": "30",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72221426"
+                    }
+                ]
+            },
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "Leeds - Coventry",
+                "extraInfo": null,
+                "eventNumber": 3,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99035,
+                    "matchStart": "2026-11-28T16:00:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T17:50:42+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 82,
+                            "type": "home",
+                            "name": "Leeds",
+                            "result": "3",
+                            "shortName": "LU",
+                            "mediumName": "Leeds",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 70,
+                            "type": "away",
+                            "name": "Coventry",
+                            "result": "0",
+                            "shortName": "COC",
+                            "mediumName": "Coventry",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 1,
+                        "name": "Premier League",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "3",
+                            "away": "0"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "2",
+                            "away": "0"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "1",
+                            "away": "0"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "3",
+                            "away": "0"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "1,58",
+                    "x": "4,25",
+                    "two": "6,00"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "1,58"
+                            },
+                            "distribution": {
+                                "distribution": "75",
+                                "refDistribution": "75"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "4,25"
+                            },
+                            "distribution": {
+                                "distribution": "17",
+                                "refDistribution": "17"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "6,00"
+                            },
+                            "distribution": {
+                                "distribution": "8",
+                                "refDistribution": "8"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "75",
+                    "x": "17",
+                    "two": "8",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "75",
+                    "refX": "17",
+                    "refTwo": "8",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72221424"
+                    }
+                ]
+            },
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "Birmingha - Bolton",
+                "extraInfo": null,
+                "eventNumber": 4,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99046,
+                    "matchStart": "2026-11-28T16:00:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T17:56:00+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 93,
+                            "type": "home",
+                            "name": "Birmingham",
+                            "result": "2",
+                            "shortName": "BIR",
+                            "mediumName": "Birmingha",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 44,
+                            "type": "away",
+                            "name": "Bolton",
+                            "result": "4",
+                            "shortName": "BOL",
+                            "mediumName": "Bolton",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 6,
+                        "name": "Championship",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "2",
+                            "away": "4"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "1",
+                            "away": "1"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "1",
+                            "away": "3"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "2",
+                            "away": "4"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "1,58",
+                    "x": "4,35",
+                    "two": "5,80"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "1,58"
+                            },
+                            "distribution": {
+                                "distribution": "76",
+                                "refDistribution": "76"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "4,35"
+                            },
+                            "distribution": {
+                                "distribution": "15",
+                                "refDistribution": "15"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "5,80"
+                            },
+                            "distribution": {
+                                "distribution": "9",
+                                "refDistribution": "9"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "76",
+                    "x": "15",
+                    "two": "9",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "76",
+                    "refX": "15",
+                    "refTwo": "9",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72340080"
+                    }
+                ]
+            },
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "Derby - Watford",
+                "extraInfo": null,
+                "eventNumber": 5,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99048,
+                    "matchStart": "2026-11-28T16:00:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T17:56:51+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 97,
+                            "type": "home",
+                            "name": "Derby",
+                            "result": "0",
+                            "shortName": "DER",
+                            "mediumName": "Derby",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 79,
+                            "type": "away",
+                            "name": "Watford",
+                            "result": "0",
+                            "shortName": "WAT",
+                            "mediumName": "Watford",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 6,
+                        "name": "Championship",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "0",
+                            "away": "0"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "0",
+                            "away": "0"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "0",
+                            "away": "0"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "0",
+                            "away": "0"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "2,30",
+                    "x": "3,55",
+                    "two": "3,15"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "2,30"
+                            },
+                            "distribution": {
+                                "distribution": "44",
+                                "refDistribution": "44"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,55"
+                            },
+                            "distribution": {
+                                "distribution": "27",
+                                "refDistribution": "27"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,15"
+                            },
+                            "distribution": {
+                                "distribution": "29",
+                                "refDistribution": "29"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "44",
+                    "x": "27",
+                    "two": "29",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "44",
+                    "refX": "27",
+                    "refTwo": "29",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72340084"
+                    }
+                ]
+            },
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "Millwall - Burnley",
+                "extraInfo": null,
+                "eventNumber": 6,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99059,
+                    "matchStart": "2026-11-28T16:00:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T17:49:29+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 33,
+                            "type": "home",
+                            "name": "Millwall",
+                            "result": "0",
+                            "shortName": "MIL",
+                            "mediumName": "Millwall",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 1,
+                            "type": "away",
+                            "name": "Burnley",
+                            "result": "1",
+                            "shortName": "BUR",
+                            "mediumName": "Burnley",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 6,
+                        "name": "Championship",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "0",
+                            "away": "1"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "0",
+                            "away": "0"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "0",
+                            "away": "1"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "0",
+                            "away": "1"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "2,16",
+                    "x": "3,60",
+                    "two": "3,40"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "2,16"
+                            },
+                            "distribution": {
+                                "distribution": "50",
+                                "refDistribution": "50"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,60"
+                            },
+                            "distribution": {
+                                "distribution": "28",
+                                "refDistribution": "28"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,40"
+                            },
+                            "distribution": {
+                                "distribution": "22",
+                                "refDistribution": "22"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "50",
+                    "x": "28",
+                    "two": "22",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "50",
+                    "refX": "28",
+                    "refTwo": "22",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72340088"
+                    }
+                ]
+            },
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "West Brom - Bristol C",
+                "extraInfo": null,
+                "eventNumber": 7,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99040,
+                    "matchStart": "2026-11-28T16:00:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T17:54:40+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 63,
+                            "type": "home",
+                            "name": "West Bromwich",
+                            "result": "1",
+                            "shortName": "WBA",
+                            "mediumName": "West Brom",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 96,
+                            "type": "away",
+                            "name": "Bristol City",
+                            "result": "0",
+                            "shortName": "BRC",
+                            "mediumName": "Bristol C",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 6,
+                        "name": "Championship",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "1",
+                            "away": "0"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "0",
+                            "away": "0"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "1",
+                            "away": "0"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "1",
+                            "away": "0"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "1,94",
+                    "x": "3,70",
+                    "two": "4,10"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "1,94"
+                            },
+                            "distribution": {
+                                "distribution": "66",
+                                "refDistribution": "66"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,70"
+                            },
+                            "distribution": {
+                                "distribution": "19",
+                                "refDistribution": "19"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "4,10"
+                            },
+                            "distribution": {
+                                "distribution": "15",
+                                "refDistribution": "15"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "66",
+                    "x": "19",
+                    "two": "15",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "66",
+                    "refX": "19",
+                    "refTwo": "15",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72340098"
+                    }
+                ]
+            },
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "QPR - Sheff U",
+                "extraInfo": null,
+                "eventNumber": 8,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99047,
+                    "matchStart": "2026-11-28T16:00:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T17:53:32+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 40,
+                            "type": "home",
+                            "name": "Queens Park Rangers",
+                            "result": "1",
+                            "shortName": "QPR",
+                            "mediumName": "QPR",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 39,
+                            "type": "away",
+                            "name": "Sheffield U",
+                            "result": "1",
+                            "shortName": "SHU",
+                            "mediumName": "Sheff U",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 6,
+                        "name": "Championship",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "1",
+                            "away": "1"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "0",
+                            "away": "1"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "1",
+                            "away": "0"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "1",
+                            "away": "1"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "2,12",
+                    "x": "3,75",
+                    "two": "3,35"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "2,12"
+                            },
+                            "distribution": {
+                                "distribution": "46",
+                                "refDistribution": "46"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,75"
+                            },
+                            "distribution": {
+                                "distribution": "28",
+                                "refDistribution": "28"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,35"
+                            },
+                            "distribution": {
+                                "distribution": "26",
+                                "refDistribution": "26"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "46",
+                    "x": "28",
+                    "two": "26",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "46",
+                    "refX": "28",
+                    "refTwo": "26",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72340092"
+                    }
+                ]
+            },
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "West Ham - Stoke",
+                "extraInfo": null,
+                "eventNumber": 9,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99041,
+                    "matchStart": "2026-11-28T16:00:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T18:02:09+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 52,
+                            "type": "home",
+                            "name": "West Ham",
+                            "result": "1",
+                            "shortName": "WHU",
+                            "mediumName": "West Ham",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 32,
+                            "type": "away",
+                            "name": "Stoke",
+                            "result": "0",
+                            "shortName": "STO",
+                            "mediumName": "Stoke",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 6,
+                        "name": "Championship",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "1",
+                            "away": "0"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "0",
+                            "away": "0"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "1",
+                            "away": "0"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "1",
+                            "away": "0"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "1,47",
+                    "x": "4,80",
+                    "two": "7,00"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "1,47"
+                            },
+                            "distribution": {
+                                "distribution": "57",
+                                "refDistribution": "57"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "4,80"
+                            },
+                            "distribution": {
+                                "distribution": "21",
+                                "refDistribution": "21"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "7,00"
+                            },
+                            "distribution": {
+                                "distribution": "22",
+                                "refDistribution": "22"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "57",
+                    "x": "21",
+                    "two": "22",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "57",
+                    "refX": "21",
+                    "refTwo": "22",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72340100"
+                    }
+                ]
+            },
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "Wrexham - Portsmout",
+                "extraInfo": null,
+                "eventNumber": 10,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99049,
+                    "matchStart": "2026-11-28T16:00:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T17:57:02+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 1554,
+                            "type": "home",
+                            "name": "Wrexham",
+                            "result": "1",
+                            "shortName": "WRE",
+                            "mediumName": "Wrexham",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 45,
+                            "type": "away",
+                            "name": "Portsmouth",
+                            "result": "0",
+                            "shortName": "POR",
+                            "mediumName": "Portsmout",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 6,
+                        "name": "Championship",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "1",
+                            "away": "0"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "1",
+                            "away": "0"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "0",
+                            "away": "0"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "1",
+                            "away": "0"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "2,17",
+                    "x": "3,40",
+                    "two": "3,60"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "2,17"
+                            },
+                            "distribution": {
+                                "distribution": "55",
+                                "refDistribution": "55"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,40"
+                            },
+                            "distribution": {
+                                "distribution": "27",
+                                "refDistribution": "27"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,60"
+                            },
+                            "distribution": {
+                                "distribution": "18",
+                                "refDistribution": "18"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "55",
+                    "x": "27",
+                    "two": "18",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "55",
+                    "refX": "27",
+                    "refTwo": "18",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72340102"
+                    }
+                ]
+            },
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "Luton - Oxford",
+                "extraInfo": null,
+                "eventNumber": 11,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99042,
+                    "matchStart": "2026-11-28T16:00:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T18:00:02+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 36,
+                            "type": "home",
+                            "name": "Luton",
+                            "result": "2",
+                            "shortName": "LUT",
+                            "mediumName": "Luton",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 106,
+                            "type": "away",
+                            "name": "Oxford",
+                            "result": "2",
+                            "shortName": "OXU",
+                            "mediumName": "Oxford",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 8,
+                        "name": "League One",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "2",
+                            "away": "2"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "0",
+                            "away": "1"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "2",
+                            "away": "1"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "2",
+                            "away": "2"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "1,73",
+                    "x": "3,85",
+                    "two": "4,40"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "1,73"
+                            },
+                            "distribution": {
+                                "distribution": "62",
+                                "refDistribution": "62"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,85"
+                            },
+                            "distribution": {
+                                "distribution": "22",
+                                "refDistribution": "22"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "4,40"
+                            },
+                            "distribution": {
+                                "distribution": "16",
+                                "refDistribution": "16"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "62",
+                    "x": "22",
+                    "two": "16",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "62",
+                    "refX": "22",
+                    "refTwo": "16",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72341414"
+                    }
+                ]
+            },
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "Sheff W - Reading",
+                "extraInfo": null,
+                "eventNumber": 12,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99054,
+                    "matchStart": "2026-11-28T16:00:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T17:53:39+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 100,
+                            "type": "home",
+                            "name": "Sheffield W",
+                            "result": "1",
+                            "shortName": "SHW",
+                            "mediumName": "Sheff W",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 31,
+                            "type": "away",
+                            "name": "Reading",
+                            "result": "4",
+                            "shortName": "REA",
+                            "mediumName": "Reading",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 8,
+                        "name": "League One",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "1",
+                            "away": "4"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "1",
+                            "away": "2"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "0",
+                            "away": "2"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "1",
+                            "away": "4"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "2,33",
+                    "x": "3,60",
+                    "two": "2,80"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "2,33"
+                            },
+                            "distribution": {
+                                "distribution": "48",
+                                "refDistribution": "48"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,60"
+                            },
+                            "distribution": {
+                                "distribution": "24",
+                                "refDistribution": "24"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "2,80"
+                            },
+                            "distribution": {
+                                "distribution": "28",
+                                "refDistribution": "28"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "48",
+                    "x": "24",
+                    "two": "28",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "48",
+                    "refX": "24",
+                    "refTwo": "28",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72341420"
+                    }
+                ]
+            },
+            {
+                "cancelled": false,
+                "eventComment": "",
+                "eventDescription": "Wycombe - Bradford",
+                "extraInfo": null,
+                "eventNumber": 13,
+                "eventTypeId": 1,
+                "participantType": "Team",
+                "match": {
+                    "matchId": 99039,
+                    "matchStart": "2026-11-28T16:00:00+01:00",
+                    "status": "Slut",
+                    "statusId": 31,
+                    "sportEventStatus": "Ended",
+                    "statusTime": "2026-11-28T17:57:38+01:00",
+                    "coverage": 0,
+                    "participants": [
+                        {
+                            "id": 128,
+                            "type": "home",
+                            "name": "Wycombe",
+                            "result": "2",
+                            "shortName": "WYW",
+                            "mediumName": "Wycombe",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        },
+                        {
+                            "id": 114,
+                            "type": "away",
+                            "name": "Bradford",
+                            "result": "2",
+                            "shortName": "BRA",
+                            "mediumName": "Bradford",
+                            "countryId": 2,
+                            "countryName": "England",
+                            "isoCode": "ENG"
+                        }
+                    ],
+                    "league": {
+                        "id": 8,
+                        "name": "League One",
+                        "country": {
+                            "id": 2,
+                            "name": "England",
+                            "isoCode": "ENG"
+                        }
+                    },
+                    "result": [
+                        {
+                            "type": 9,
+                            "sportEventResultType": "Current",
+                            "description": "Current",
+                            "home": "2",
+                            "away": "2"
+                        },
+                        {
+                            "type": 1,
+                            "sportEventResultType": "Halftime",
+                            "description": "Mid time",
+                            "home": "1",
+                            "away": "2"
+                        },
+                        {
+                            "type": 6,
+                            "sportEventResultType": "Period2",
+                            "description": "Period 2",
+                            "home": "1",
+                            "away": "0"
+                        },
+                        {
+                            "type": 2,
+                            "sportEventResultType": "Fulltime",
+                            "description": "Full time",
+                            "home": "2",
+                            "away": "2"
+                        }
+                    ]
+                },
+                "odds": null,
+                "favouriteOdds": null,
+                "startOdds": {
+                    "one": "2,50",
+                    "x": "3,30",
+                    "two": "2,75"
+                },
+                "betMetrics": {
+                    "eventTypeId": 1,
+                    "eventType": "1X2",
+                    "eventSubTypeId": 2,
+                    "eventSubType": "Fulltid",
+                    "distributionDate": "2026-11-28T16:00:00.086+01:00",
+                    "distributionRefDate": "2026-11-28T15:59:55.578+01:00",
+                    "values": [
+                        {
+                            "outcome": "1",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "2,50"
+                            },
+                            "distribution": {
+                                "distribution": "37",
+                                "refDistribution": "37"
+                            }
+                        },
+                        {
+                            "outcome": "X",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "3,30"
+                            },
+                            "distribution": {
+                                "distribution": "32",
+                                "refDistribution": "32"
+                            }
+                        },
+                        {
+                            "outcome": "2",
+                            "odds": {
+                                "odds": null,
+                                "favouriteOdds": null,
+                                "startOdds": "2,75"
+                            },
+                            "distribution": {
+                                "distribution": "31",
+                                "refDistribution": "31"
+                            }
+                        }
+                    ]
+                },
+                "complementaryBetMetrics": [],
+                "outcomes": null,
+                "svenskaFolket": {
+                    "one": "37",
+                    "x": "32",
+                    "two": "31",
+                    "date": "2026-11-28T16:00:00.086+01:00",
+                    "refOne": "37",
+                    "refX": "32",
+                    "refTwo": "31",
+                    "refDate": "2026-11-28T15:59:55.578+01:00"
+                },
+                "tioTidningarsTips": null,
+                "providerIds": [
+                    {
+                        "provider": "BetRadar",
+                        "type": "Normal",
+                        "id": "72341428"
+                    }
+                ]
+            }
+        ],
+        "retailerOpenTime": "2026-11-22T19:00:00+01:00",
+        "retailerCloseTime": "2026-11-28T15:59:00+01:00",
+        "retailerCancelCloseTime": "2026-11-28T16:00:00+01:00",
+        "lastDateWithoutTimeOfDay": "2026-11-29T00:00:00+01:00"
+    },
+    "error": null,
+    "requestInfo": {
+        "elapsedTime": 2,
+        "apiVersion": 1
+    },
+    "requestId": "b12ece95-cb95-4dd7-a179-f8202598bb1b",
+    "sessionId": null,
+    "deviceId": "df36856f-e2d1-4c48-85ad-e080c473fb5f",
+    "session": null,
+    "sessionUser": null,
+    "clientInfo": null
+}

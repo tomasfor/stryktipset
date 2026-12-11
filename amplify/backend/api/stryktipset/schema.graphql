@@ -1,0 +1,29 @@
+# OBS! Detta ger publik access, bra för test men byt till Cognito när du kör på riktigt
+input AMPLIFY {
+  globalAuthRule: AuthRule = { allow: public }
+}
+
+type Match @model {
+  # Du sätter själv id, t.ex. "1-W9-2025/26"
+  id: ID! @primaryKey
+  home: String!
+  away: String!
+  datetime: AWSDateTime!
+  week: Int!
+  season: String!
+  roundId: Int!
+  
+
+  # Relation: en match kan ha många bets
+  bets: [Bet] @hasMany(indexName: "byMatch", fields: ["id"])
+}
+
+type Bet @model {
+  id: ID! @primaryKey
+  person: String!
+  choice: String!
+
+  # Matchen som bettet tillhör
+  matchId: ID! @index(name: "byMatch")
+  match: Match @belongsTo(fields: ["matchId"])
+}

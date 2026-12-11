@@ -1,0 +1,29 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-stryktipset-dev-35f65-authRole",
+      "UnauthRoleArn": "arn:aws:iam::426246412289:role/amplify-stryktipset-dev-35f65-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::426246412289:role/amplify-stryktipset-dev-35f65-authRole",
+      "Region": "eu-north-1",
+      "DeploymentBucketName": "amplify-stryktipset-dev-35f65-deployment",
+      "UnauthRoleName": "amplify-stryktipset-dev-35f65-unauthRole",
+      "StackName": "amplify-stryktipset-dev-35f65",
+      "StackId": "arn:aws:cloudformation:eu-north-1:426246412289:stack/amplify-stryktipset-dev-35f65/18c82820-9e23-11f0-ac63-0600d7538783",
+      "AmplifyAppId": "d33j32gzjs6ra5"
+    },
+    "categories": {
+      "api": {
+        "stryktipset": {}
+      },
+      "function": {
+        "stryktipsetd395a28a": {
+          "deploymentBucketName": "amplify-stryktipset-dev-35f65-deployment",
+          "s3Key": "amplify-builds/stryktipsetd395a28a-6f4e65724d66496b4759-build.zip"
+        }
+      },
+      "auth": {
+        "stryktipsetfc53e29c": {}
+      }
+    }
+  }
+}
