@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { useEffect } from "react";
 
 import { apiClient } from "./amplify";
@@ -14,6 +14,13 @@ const API = apiClient ?? {
 const persons = ["Guy", "Arne", "Tomas"];
 const personse_extended = [...persons, "Extra1", "Extra2", "Extra3"];
 let EXTRA_BET_INDEX = persons.length
+
+const getCurrentWeekNumber = () => {
+  const now = new Date();
+  const oneJan = new Date(now.getFullYear(), 0, 1);
+  const numberOfDays = Math.floor((now - oneJan) / (24 * 60 * 60 * 1000));
+  return Math.ceil((now.getDay() + 1 + numberOfDays) / 7);
+};
 
 const getGraphqlErrorMessage = (error) => {
   if (Array.isArray(error?.errors)) {
@@ -31,13 +38,6 @@ export default function App() {
   const [weeks, setWeeks] = useState([]);
   const [selectedWeek, setSelectedWeek] = useState(null);
   const [loadError, setLoadError] = useState(null);
-
-  const getCurrentWeekNumber = () => {
-    const now = new Date();
-    const oneJan = new Date(now.getFullYear(), 0, 1);
-    const numberOfDays = Math.floor((now - oneJan) / (24 * 60 * 60 * 1000));
-    return Math.ceil((now.getDay() + 1 + numberOfDays) / 7);
-  };
 
   // Hämtar matcher för vald vecka
   const fetchMatches = async (weekObj) => {
@@ -84,7 +84,7 @@ export default function App() {
 
 
   // Hämtar unika veckor+säsonger
-  const fetchWeeks = async () => {
+  const fetchWeeks = useCallback(async () => {
     try {
       const res = await API.graphql({ query: listMatches });
       const allMatches = res.data.listMatches.items;
@@ -113,12 +113,12 @@ export default function App() {
       console.error("Error fetching weeks:", error);
       setLoadError(`Kunde inte hämta veckor: ${getGraphqlErrorMessage(error)}`);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchWeeks();   // <-- hämta veckorna vid mount
     fetchBets();    // hämta bets
-  }, []);
+  }, [fetchWeeks]);
 
   // När selectedWeek ändras => hämta matcher
   useEffect(() => {
