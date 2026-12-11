@@ -11,7 +11,7 @@ const API = apiClient ?? {
   ),
 };
 
-const persons = ["Guy", "Arne", "Tomas"];
+const persons = ["Guy", "Tomas"];
 const personse_extended = [...persons, "Extra1", "Extra2", "Extra3"];
 let EXTRA_BET_INDEX = persons.length
 
@@ -38,6 +38,7 @@ export default function App() {
   const [weeks, setWeeks] = useState([]);
   const [selectedWeek, setSelectedWeek] = useState(null);
   const [loadError, setLoadError] = useState(null);
+  const [activeBetTab, setActiveBetTab] = useState("guy");
 
   // Hämtar matcher för vald vecka
   const fetchMatches = async (weekObj) => {
@@ -328,10 +329,27 @@ export default function App() {
         ))}
       </select>
 
+      <div style={{ display: "flex", justifyContent: "center", gap: "10px", marginBottom: "20px" }}>
+        {["Tomas", "Guy", "Gemensam"].map((tab) => (
+          <button
+            key={tab}
+            type="button"
+            onClick={() => setActiveBetTab(tab)}
+            style={{
+              ...buttonStyle,
+              backgroundColor: activeBetTab === tab ? "#276749" : "white",
+              color: activeBetTab === tab ? "white" : "black",
+            }}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+
       {matches.sort((a, b) => a.roundId - b.roundId) // Sort by roundId ascending
 .map((match) => (
-        <div key={match.id} style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", padding: "20px", marginBottom: "20px", border: "2px solid #ccc", borderRadius: "16px", textAlign: "center", alignItems: "center" }}>
-          <div style={{ gridColumn: "1 / -1", fontSize: "20px", marginBottom: "15px", fontWeight: "bold" }}>
+        <div key={match.id} style={{ padding: "20px", marginBottom: "20px", border: "2px solid #ccc", borderRadius: "16px", textAlign: "center", alignItems: "center" }}>
+          <div style={{ fontSize: "20px", marginBottom: "15px", fontWeight: "bold" }}>
             {match.roundId}: {match.home} – {match.away}, {new Date(match.datetime).toLocaleString("sv-SE", {
               weekday: "short",
               hour: "2-digit",
@@ -340,46 +358,27 @@ export default function App() {
               month: "short"
             })}
           </div>
-
-          {/* Extra bets buttons */}
-          {["1", "X", "2"].map((choice) => (
-            <button key={choice} onClick={() => handleBet_extra(match.id, choice)} style={{ ...buttonStyle, ...isChosen(match.id, choice) }}>
-              {choice}
-            </button>
-          ))}
-
-        </div>
-      ))}
-
-      {matches.sort((a, b) => a.roundId - b.roundId) // Sort by roundId ascending
-.map((match) => (
-        <div key={match.id} style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", padding: "20px", marginBottom: "20px", border: "2px solid #ccc", borderRadius: "16px", textAlign: "center", alignItems: "center" }}>
-          <div style={{ gridColumn: "1 / -1", fontSize: "20px", marginBottom: "15px", fontWeight: "bold" }}>
-            {match.roundId}: {match.home} – {match.away}, {new Date(match.datetime).toLocaleString("sv-SE", {
-              weekday: "short",
-              hour: "2-digit",
-              minute: "2-digit",
-              day: "2-digit",
-              month: "short"
-            })}
-          </div>
-          {/* Person bets */}
-          {persons.map((person, personIndex) => (
-            <div key={personIndex}>
-              <div style={{ marginBottom: "5px", fontWeight: "bold" }}>{person}</div>
-              {["1", "X", "2"].map((choice) => (
+          {activeBetTab === "Gemensam" ? (
+            ["1", "X", "2"].map((choice) => (
+              <button key={choice} onClick={() => handleBet_extra(match.id, choice)} style={{ ...buttonStyle, ...isChosen(match.id, choice) }}>
+                {choice}
+              </button>
+            ))
+          ) : (
+            ["1", "X", "2"].map((choice) => {
+              const personIndex = persons.indexOf(activeBetTab);
+              return (
                 <button key={choice} onClick={() => handleBet(match.id, personIndex, choice)} style={{
                   ...buttonStyle,
-
                   backgroundColor: bets[match.id]?.[personIndex] === choice ? "#2f855a" : "white",
                   color: bets[match.id]?.[personIndex] === choice ? "white" : "black",
                   fontWeight: bets[match.id]?.[personIndex] === choice ? "bold" : "normal"
                 }}>
                   {choice}
                 </button>
-              ))}
-            </div>
-          ))}
+              );
+            })
+          )}
         </div>
       ))}
     </div>

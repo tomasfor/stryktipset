@@ -17,10 +17,10 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "node scripts/copy-amplify-outputs.js && react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "sandbox": "ampx sandbox --outputs-out-dir src"
+    "sandbox": "ampx sandbox --outputs-out-dir ."
   },
   "eslintConfig": {
     "extends": [
