@@ -59,14 +59,25 @@ export const isCorrectBet = (match, bets, activeBetTab) => {
 
   const matchBets = bets[match.id] ?? {};
   if (activeBetTab === "Gemensam") {
-    return Object.entries(matchBets).some(
-      ([personIndex, choice]) =>
-        Number(personIndex) >= EXTRA_BET_INDEX && choice === resultChoice
-    );
+    return Object.values(matchBets).includes(resultChoice);
   }
 
   const personIndex = persons.indexOf(activeBetTab);
   return personIndex >= 0 && matchBets[personIndex] === resultChoice;
+};
+
+export const getResultSummary = (matches, bets, activeBetTab) => {
+  const matchesWithResults = matches.filter((match) =>
+    getMatchResultChoice(match)
+  );
+  const correct = matchesWithResults.filter((match) =>
+    isCorrectBet(match, bets, activeBetTab)
+  ).length;
+
+  return {
+    correct,
+    total: matchesWithResults.length,
+  };
 };
 
 const getCurrentWeekNumber = () => {
@@ -306,6 +317,8 @@ export default function App() {
     return calculateCost(matches, bets);
   };
 
+  const hasResults = matches.some((match) => getMatchResultChoice(match));
+
   return (
     <main className="app-shell">
       <header className="app-header">
@@ -351,21 +364,29 @@ export default function App() {
         </select>
 
         <div className="tab-group" role="group" aria-label="Välj vem du tippar för">
-          {["Tomas", "Guy", "Gemensam"].map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              className={[
-                "tab-button",
-                activeBetTab === tab ? "active" : "",
-                tab === "Gemensam" ? "common-tab" : "",
-              ].filter(Boolean).join(" ")}
-              aria-pressed={activeBetTab === tab}
-              onClick={() => setActiveBetTab(tab)}
-            >
-              {tab}
-            </button>
-          ))}
+          {["Tomas", "Guy", "Gemensam"].map((tab) => {
+            const resultSummary = getResultSummary(matches, bets, tab);
+            return (
+              <button
+                key={tab}
+                type="button"
+                className={[
+                  "tab-button",
+                  activeBetTab === tab ? "active" : "",
+                  tab === "Gemensam" ? "common-tab" : "",
+                ].filter(Boolean).join(" ")}
+                aria-pressed={activeBetTab === tab}
+                onClick={() => setActiveBetTab(tab)}
+              >
+                <span>{tab}</span>
+                {hasResults && (
+                  <span className="tab-result-note">
+                    {resultSummary.correct} av {resultSummary.total} rätt
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </section>
 

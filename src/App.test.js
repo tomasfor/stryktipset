@@ -1,5 +1,10 @@
 import { render, screen } from '@testing-library/react';
-import App, { calculateCost, getMatchResultChoice, isCorrectBet } from './App';
+import App, {
+  calculateCost,
+  getMatchResultChoice,
+  getResultSummary,
+  isCorrectBet,
+} from './App';
 
 jest.mock('./amplify', () => ({
   apiClient: {
@@ -40,8 +45,32 @@ test('determines the result choice from match scores', () => {
 
 test('marks a bet correct only when it matches the result', () => {
   const match = { id: 'match-1', scoreHome: '3', scoreAway: '1' };
-  const bets = { 'match-1': { 0: '1', 1: 'X' } };
+  const bets = { 'match-1': { 0: 'X', 1: '1' } };
 
   expect(isCorrectBet(match, bets, 'Tomas')).toBe(true);
   expect(isCorrectBet(match, bets, 'Guy')).toBe(false);
+});
+
+test('marks Gemensam correct when any bet matches the result', () => {
+  const match = { id: 'match-1', scoreHome: '2', scoreAway: '1' };
+  const bets = { 'match-1': { 0: '1', 1: 'X', 2: '2' } };
+
+  expect(isCorrectBet(match, bets, 'Gemensam')).toBe(true);
+});
+
+test('summarizes correct bets for matches with results', () => {
+  const matches = [
+    { id: 'match-1', scoreHome: '2', scoreAway: '1' },
+    { id: 'match-2', scoreHome: '1', scoreAway: '1' },
+    { id: 'match-3', scoreHome: null, scoreAway: null },
+  ];
+  const bets = {
+    'match-1': { 1: '1' },
+    'match-2': { 1: '2' },
+  };
+
+  expect(getResultSummary(matches, bets, 'Tomas')).toEqual({
+    correct: 1,
+    total: 2,
+  });
 });
