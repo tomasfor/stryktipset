@@ -27,7 +27,6 @@ const scheduleRole = new iam.Role(scheduleStack, 'FetchMatchesScheduleRole', {
 fetchMatchesLambda.grantInvoke(scheduleRole);
 
 new scheduler.CfnSchedule(scheduleStack, 'FetchMatchesWeekendSchedule', {
-  name: 'fetch-matches-weekend',
   scheduleExpression: 'cron(0/2 13-23 ? * SAT,SUN *)',
   scheduleExpressionTimezone: 'Europe/Stockholm',
   flexibleTimeWindow: { mode: 'OFF' },
@@ -39,7 +38,6 @@ new scheduler.CfnSchedule(scheduleStack, 'FetchMatchesWeekendSchedule', {
 });
 
 new scheduler.CfnSchedule(scheduleStack, 'FetchMatchesWednesdaySchedule', {
-  name: 'fetch-matches-wednesday-morning',
   scheduleExpression: 'cron(0/15 6 ? * WED *)',
   scheduleExpressionTimezone: 'Europe/Stockholm',
   flexibleTimeWindow: { mode: 'OFF' },
