@@ -120,6 +120,22 @@ export const getResultSummary = (matches, bets, activeBetTab) => {
   };
 };
 
+export const getPersonalBetChoiceStyle = (
+  match,
+  bets,
+  activeBetTab,
+  choice
+) => {
+  const personIndex = persons.indexOf(activeBetTab);
+  const selected = bets[match.id]?.[personIndex] === choice;
+
+  if (!selected || !getMatchResultChoice(match)) return undefined;
+
+  return isCorrectBet(match, bets, activeBetTab)
+    ? { backgroundColor: "var(--green)", color: "white" }
+    : { backgroundColor: "#b91c1c", color: "white" };
+};
+
 const getCurrentWeekNumber = () => {
   const now = new Date();
   const oneJan = new Date(now.getFullYear(), 0, 1);
@@ -460,7 +476,7 @@ export default function App() {
               className={[
                 "match-card",
                 getMatchResultChoice(match) ? "has-result" : "",
-                isCorrectMatchBet(match, bets) ? "correct" : "",
+                isCorrectBet(match, bets, activeBetTab) ? "correct" : "",
               ].filter(Boolean).join(" ")}
             >
               <div className="match-number">Match {match.roundId + 1}</div>
@@ -526,6 +542,12 @@ export default function App() {
                         aria-pressed={selected}
                         aria-label={`Välj ${choice}`}
                         onClick={() => handleBet(match.id, personIndex, choice)}
+                        style={getPersonalBetChoiceStyle(
+                          match,
+                          bets,
+                          activeBetTab,
+                          choice
+                        )}
                       >
                         {choice}
                       </button>

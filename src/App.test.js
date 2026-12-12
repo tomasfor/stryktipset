@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import App, {
   calculateCost,
   getMatchResultChoice,
+  getPersonalBetChoiceStyle,
   getResultSummary,
   isCorrectBet,
   isCorrectGemensamBet,
@@ -60,6 +61,30 @@ test('marks a bet correct only when it matches the result', () => {
 
   expect(isCorrectBet(match, bets, 'Tomas')).toBe(true);
   expect(isCorrectBet(match, bets, 'Guy')).toBe(false);
+});
+
+test('marks a selected personal bet red when it does not match the result', () => {
+  const match = { id: 'match-1', scoreHome: '1', scoreAway: '0' };
+  const bets = { 'match-1': { 1: '2' } };
+
+  expect(
+    getPersonalBetChoiceStyle(match, bets, 'Tomas', '2')
+  ).toEqual({
+    backgroundColor: '#b91c1c',
+    color: 'white',
+  });
+});
+
+test('marks a selected personal bet green when it matches the result', () => {
+  const match = { id: 'match-1', scoreHome: '1', scoreAway: '0' };
+  const bets = { 'match-1': { 1: '1' } };
+
+  expect(
+    getPersonalBetChoiceStyle(match, bets, 'Tomas', '1')
+  ).toEqual({
+    backgroundColor: 'var(--green)',
+    color: 'white',
+  });
 });
 
 test('marks a match correct when either Tomas or Guy has the result', () => {
