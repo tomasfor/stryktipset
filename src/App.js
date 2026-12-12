@@ -3,7 +3,7 @@ import { useEffect } from "react";
 
 import "./App.css";
 import { apiClient } from "./amplify";
-import { createBet, updateBet, deleteBet } from "./graphql/mutations";
+import { createBet, updateBet } from "./graphql/mutations";
 import { listBets, listMatches } from "./graphql/queries";
 
 const API = apiClient ?? {
@@ -20,9 +20,22 @@ export const calculateCost = (matches, bets) => {
   if (matches.length === 0) return 0;
 
   return matches.reduce((totalCost, match) => {
+    const matchBets = Object.entries(bets[match.id] ?? {});
+    const personalChoices = new Set(
+      matchBets
+        .filter(([personIndex]) => Number(personIndex) < EXTRA_BET_INDEX)
+        .map(([, choice]) => choice)
+    );
+    const commonChoices = new Set(
+      matchBets
+        .filter(([personIndex]) => Number(personIndex) >= EXTRA_BET_INDEX)
+        .map(([, choice]) => choice)
+    );
     const selections = new Set(
-      Object.values(bets[match.id] ?? {}).filter(
-        (choice) => choice === "1" || choice === "X" || choice === "2"
+      [...personalChoices, ...commonChoices].filter(
+        (choice) =>
+          (choice === "1" || choice === "X" || choice === "2") &&
+          !(personalChoices.has(choice) && commonChoices.has(choice))
       )
     );
 
@@ -53,18 +66,45 @@ export const getMatchResultChoice = (match) => {
   return home > away ? "1" : "2";
 };
 
+export const isCorrectPersonalBet = (match, bets) => {
+  const resultChoice = getMatchResultChoice(match);
+  if (!resultChoice) return false;
+
+  const matchBets = bets[match.id] ?? {};
+  return persons.some(
+    (person) => matchBets[persons.indexOf(person)] === resultChoice
+  );
+};
+
+export const isCorrectGemensamBet = (match, bets) => {
+  const resultChoice = getMatchResultChoice(match);
+  if (!resultChoice) return false;
+
+  const matchBets = bets[match.id] ?? {};
+  const selectedByPerson = isCorrectPersonalBet(match, bets);
+  const selectedCommonly = Object.entries(matchBets).some(
+    ([personIndex, choice]) =>
+      Number(personIndex) >= EXTRA_BET_INDEX && choice === resultChoice
+  );
+
+  return selectedByPerson !== selectedCommonly;
+};
+
 export const isCorrectBet = (match, bets, activeBetTab) => {
   const resultChoice = getMatchResultChoice(match);
   if (!resultChoice) return false;
 
   const matchBets = bets[match.id] ?? {};
   if (activeBetTab === "Gemensam") {
-    return Object.values(matchBets).includes(resultChoice);
+    return isCorrectGemensamBet(match, bets);
   }
 
   const personIndex = persons.indexOf(activeBetTab);
   return personIndex >= 0 && matchBets[personIndex] === resultChoice;
 };
+
+export const isCorrectMatchBet = (match, bets) =>
+  isCorrectGemensamBet(match, bets);
 
 export const getResultSummary = (matches, bets, activeBetTab) => {
   const matchesWithResults = matches.filter((match) =>
@@ -252,6 +292,14 @@ export default function App() {
     else if (choice === '2') { bet_index = EXTRA_BET_INDEX + 2 }
     else { console.warn("Error in choice", choice) }
 
+    setBets((prev) => ({
+      ...prev,
+      [matchId]: {
+        ...prev[matchId],
+        [bet_index]:
+          prev[matchId]?.[bet_index] === choice ? "0" : choice,
+      },
+    }));
 
     try {
       const existingBets = await API.graphql({
@@ -266,10 +314,15 @@ export default function App() {
         (b) => b.person === personse_extended[bet_index]
       );
 
-      if (betItem_1?.choice === choice) { // Choice exists only if there is a tag.
+      if (betItem_1?.choice === choice) {
         await API.graphql({
-          query: deleteBet,
-          variables: { input: { id: betItem_1.id } },
+          query: updateBet,
+          variables: { input: { id: betItem_1.id, choice: "0" } },
+        });
+      } else if (betItem_1) {
+        await API.graphql({
+          query: updateBet,
+          variables: { input: { id: betItem_1.id, choice } },
         });
       }
       else {
@@ -394,7 +447,7 @@ export default function App() {
         <div className="legend" aria-label="Förklaring av färger">
           <span><i className="legend-dot person" />Personligt val</span>
           <span><i className="legend-dot extra" />Gemensamt val</span>
-          <span><i className="legend-dot both" />Vald av båda</span>
+          <span><i className="legend-dot both" />Deaktiverad av Gemensam</span>
         </div>
       )}
 
@@ -407,7 +460,7 @@ export default function App() {
               className={[
                 "match-card",
                 getMatchResultChoice(match) ? "has-result" : "",
-                isCorrectBet(match, bets, activeBetTab) ? "correct" : "",
+                isCorrectMatchBet(match, bets) ? "correct" : "",
               ].filter(Boolean).join(" ")}
             >
               <div className="match-number">Match {match.roundId + 1}</div>

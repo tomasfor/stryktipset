@@ -4,6 +4,9 @@ import App, {
   getMatchResultChoice,
   getResultSummary,
   isCorrectBet,
+  isCorrectGemensamBet,
+  isCorrectMatchBet,
+  isCorrectPersonalBet,
 } from './App';
 
 jest.mock('./amplify', () => ({
@@ -18,10 +21,9 @@ test('renders the Stryktipset heading', () => {
 });
 
 test('calculates cost from distinct selections per match', () => {
-  const matches = [{ id: 'match-1' }, { id: 'match-2' }];
+  const matches = [{ id: 'match-1' }];
   const bets = {
-    'match-1': { 0: '1', 1: '1', 2: '1' },
-    'match-2': { 0: 'X', 1: '2', 2: '2' },
+    'match-1': { 0: '1', 1: '1', 2: 'X' },
   };
 
   expect(calculateCost(matches, bets)).toBe(2);
@@ -30,10 +32,19 @@ test('calculates cost from distinct selections per match', () => {
 test('ignores missing and cleared selections', () => {
   const matches = [{ id: 'match-1' }];
   const bets = {
-    'match-1': { 0: null, 1: undefined, 2: '1' },
+    'match-1': { 0: null, 1: undefined, 2: '1', 3: '0' },
   };
 
   expect(calculateCost(matches, bets)).toBe(1);
+});
+
+test('excludes red selections from the cost calculation', () => {
+  const matches = [{ id: 'match-1' }];
+  const bets = {
+    'match-1': { 0: '1', 1: 'X', 2: '1', 3: '2' },
+  };
+
+  expect(calculateCost(matches, bets)).toBe(2);
 });
 
 test('determines the result choice from match scores', () => {
@@ -51,11 +62,50 @@ test('marks a bet correct only when it matches the result', () => {
   expect(isCorrectBet(match, bets, 'Guy')).toBe(false);
 });
 
-test('marks Gemensam correct when any bet matches the result', () => {
+test('marks a match correct when either Tomas or Guy has the result', () => {
   const match = { id: 'match-1', scoreHome: '2', scoreAway: '1' };
-  const bets = { 'match-1': { 0: '1', 1: 'X', 2: '2' } };
+  const bets = { 'match-1': { 0: '2', 1: '1' } };
 
-  expect(isCorrectBet(match, bets, 'Gemensam')).toBe(true);
+  expect(isCorrectPersonalBet(match, bets)).toBe(true);
+});
+
+test('uses the Gemensam activation truth table', () => {
+  const match = { id: 'match-1', scoreHome: '2', scoreAway: '1' };
+  const cases = [
+    [{ 0: '1', 1: '1', 2: '0' }, true],
+    [{ 0: '0', 1: '1', 2: '0' }, true],
+    [{ 0: '1', 1: '0', 2: '0' }, true],
+    [{ 0: '0', 1: '0', 2: '0' }, false],
+    [{ 0: '1', 1: '1', 2: '1' }, false],
+    [{ 0: '0', 1: '1', 2: '1' }, false],
+    [{ 0: '1', 1: '0', 2: '1' }, false],
+    [{ 0: '0', 1: '0', 2: '1' }, true],
+  ];
+
+  cases.forEach(([matchBets, expected]) => {
+    expect(isCorrectGemensamBet(match, { 'match-1': matchBets })).toBe(expected);
+    expect(isCorrectMatchBet(match, { 'match-1': matchBets })).toBe(expected);
+  });
+});
+
+test('marks Gemensam correct when a person or the common bet matches the result', () => {
+  const match = { id: 'match-1', scoreHome: '2', scoreAway: '1' };
+
+  expect(
+    isCorrectBet(match, { 'match-1': { 0: '1', 1: 'X' } }, 'Gemensam')
+  ).toBe(true);
+  expect(
+    isCorrectBet(match, { 'match-1': { 0: 'X', 1: '2', 2: '1' } }, 'Gemensam')
+  ).toBe(true);
+});
+
+test('does not mark a red Gemensam choice correct', () => {
+  const match = { id: 'match-1', scoreHome: '2', scoreAway: '1' };
+  const bets = {
+    'match-1': { 0: '1', 1: 'X', 2: '1' },
+  };
+
+  expect(isCorrectBet(match, bets, 'Gemensam')).toBe(false);
 });
 
 test('summarizes correct bets for matches with results', () => {
