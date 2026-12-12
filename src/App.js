@@ -31,6 +31,44 @@ export const calculateCost = (matches, bets) => {
   }, 1);
 };
 
+export const getMatchResultChoice = (match) => {
+  const scoreHome = match?.scoreHome;
+  const scoreAway = match?.scoreAway;
+
+  if (
+    scoreHome === undefined ||
+    scoreHome === null ||
+    scoreAway === undefined ||
+    scoreAway === null ||
+    (typeof scoreHome === "string" && scoreHome.trim() === "") ||
+    (typeof scoreAway === "string" && scoreAway.trim() === "")
+  ) {
+    return null;
+  }
+
+  const home = Number(scoreHome);
+  const away = Number(scoreAway);
+  if (!Number.isFinite(home) || !Number.isFinite(away)) return null;
+  if (home === away) return "X";
+  return home > away ? "1" : "2";
+};
+
+export const isCorrectBet = (match, bets, activeBetTab) => {
+  const resultChoice = getMatchResultChoice(match);
+  if (!resultChoice) return false;
+
+  const matchBets = bets[match.id] ?? {};
+  if (activeBetTab === "Gemensam") {
+    return Object.entries(matchBets).some(
+      ([personIndex, choice]) =>
+        Number(personIndex) >= EXTRA_BET_INDEX && choice === resultChoice
+    );
+  }
+
+  const personIndex = persons.indexOf(activeBetTab);
+  return personIndex >= 0 && matchBets[personIndex] === resultChoice;
+};
+
 const getCurrentWeekNumber = () => {
   const now = new Date();
   const oneJan = new Date(now.getFullYear(), 0, 1);
@@ -343,7 +381,14 @@ export default function App() {
         {[...matches]
           .sort((a, b) => a.roundId - b.roundId)
           .map((match) => (
-            <article key={match.id} className="match-card">
+            <article
+              key={match.id}
+              className={[
+                "match-card",
+                getMatchResultChoice(match) ? "has-result" : "",
+                isCorrectBet(match, bets, activeBetTab) ? "correct" : "",
+              ].filter(Boolean).join(" ")}
+            >
               <div className="match-number">Match {match.roundId + 1}</div>
               <h2>{match.home} – {match.away}</h2>
               <p className="match-time">

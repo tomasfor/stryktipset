@@ -221,6 +221,16 @@ h1 {
   text-align: center;
 }
 
+.match-card.has-result {
+  border-color: #d98c8c;
+  background: #f9e9e9;
+}
+
+.match-card.correct {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+
 .match-number {
   margin-bottom: 8px;
   color: var(--green-dark);

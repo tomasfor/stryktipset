@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import App, { calculateCost } from './App';
+import App, { calculateCost, getMatchResultChoice, isCorrectBet } from './App';
 
 jest.mock('./amplify', () => ({
   apiClient: {
@@ -29,4 +29,19 @@ test('ignores missing and cleared selections', () => {
   };
 
   expect(calculateCost(matches, bets)).toBe(1);
+});
+
+test('determines the result choice from match scores', () => {
+  expect(getMatchResultChoice({ scoreHome: '2', scoreAway: '1' })).toBe('1');
+  expect(getMatchResultChoice({ scoreHome: '1', scoreAway: '1' })).toBe('X');
+  expect(getMatchResultChoice({ scoreHome: '0', scoreAway: '2' })).toBe('2');
+  expect(getMatchResultChoice({ scoreHome: null, scoreAway: '2' })).toBeNull();
+});
+
+test('marks a bet correct only when it matches the result', () => {
+  const match = { id: 'match-1', scoreHome: '3', scoreAway: '1' };
+  const bets = { 'match-1': { 0: '1', 1: 'X' } };
+
+  expect(isCorrectBet(match, bets, 'Tomas')).toBe(true);
+  expect(isCorrectBet(match, bets, 'Guy')).toBe(false);
 });
