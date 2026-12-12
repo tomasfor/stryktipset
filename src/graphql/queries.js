@@ -105,6 +105,32 @@ export const listBets = /* GraphQL */ `
     }
   }
 `;
+export const listCompletedTabs = /* GraphQL */ `
+  query ListCompletedTabs(
+    $filter: ModelCompletedTabFilterInput
+    $limit: Int
+    $nextToken: String
+  ) {
+    listCompletedTabs(
+      filter: $filter
+      limit: $limit
+      nextToken: $nextToken
+    ) {
+      items {
+        id
+        season
+        week
+        person
+        completed
+        createdAt
+        updatedAt
+        __typename
+      }
+      nextToken
+      __typename
+    }
+  }
+`;
 export const betsByMatchId = /* GraphQL */ `
   query BetsByMatchId(
     $matchId: ID!

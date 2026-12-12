@@ -24,6 +24,15 @@ const schema = a.schema({
       match: a.belongsTo('Match', 'matchId'),
     })
     .authorization((allow) => [allow.publicApiKey()]),
+
+  CompletedTab: a
+    .model({
+      season: a.string().required(),
+      week: a.integer().required(),
+      person: a.string().required(),
+      completed: a.boolean().required(),
+    })
+    .authorization((allow) => [allow.publicApiKey()]),
 });
 
 export type Schema = ClientSchema<typeof schema>;

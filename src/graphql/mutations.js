@@ -98,6 +98,23 @@ export const createBet = /* GraphQL */ `
     }
   }
 `;
+export const createCompletedTab = /* GraphQL */ `
+  mutation CreateCompletedTab(
+    $input: CreateCompletedTabInput!
+    $condition: ModelCompletedTabConditionInput
+  ) {
+    createCompletedTab(input: $input, condition: $condition) {
+      id
+      season
+      week
+      person
+      completed
+      createdAt
+      updatedAt
+      __typename
+    }
+  }
+`;
 export const updateBet = /* GraphQL */ `
   mutation UpdateBet(
     $input: UpdateBetInput!
@@ -120,6 +137,23 @@ export const updateBet = /* GraphQL */ `
         updatedAt
         __typename
       }
+      createdAt
+      updatedAt
+      __typename
+    }
+  }
+`;
+export const updateCompletedTab = /* GraphQL */ `
+  mutation UpdateCompletedTab(
+    $input: UpdateCompletedTabInput!
+    $condition: ModelCompletedTabConditionInput
+  ) {
+    updateCompletedTab(input: $input, condition: $condition) {
+      id
+      season
+      week
+      person
+      completed
       createdAt
       updatedAt
       __typename

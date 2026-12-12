@@ -3,8 +3,17 @@ import { useEffect } from "react";
 
 import "./App.css";
 import { apiClient } from "./amplify";
-import { createBet, updateBet } from "./graphql/mutations";
-import { listBets, listMatches } from "./graphql/queries";
+import {
+  createBet,
+  createCompletedTab,
+  updateBet,
+  updateCompletedTab,
+} from "./graphql/mutations";
+import {
+  listBets,
+  listCompletedTabs,
+  listMatches,
+} from "./graphql/queries";
 
 const API = apiClient ?? {
   graphql: () => Promise.reject(
@@ -136,6 +145,52 @@ export const getPersonalBetChoiceStyle = (
     : { backgroundColor: "#b91c1c", color: "white" };
 };
 
+export const getActiveBetIndexes = (activeBetTab) => {
+  if (activeBetTab === "Gemensam") {
+    return personse_extended
+      .slice(EXTRA_BET_INDEX)
+      .map((person) => personse_extended.indexOf(person));
+  }
+
+  const personIndex = persons.indexOf(activeBetTab);
+  return personIndex >= 0 ? [personIndex] : [];
+};
+
+export const isActiveBetTabComplete = (
+  matches,
+  bets,
+  activeBetTab
+) => {
+  const activeBetIndexes = getActiveBetIndexes(activeBetTab);
+  if (matches.length === 0 || activeBetIndexes.length === 0) return false;
+
+  return matches.every((match) =>
+    activeBetIndexes.some((personIndex) =>
+      ["1", "X", "2"].includes(bets[match.id]?.[personIndex])
+    )
+  );
+};
+
+export const getWeekKey = (selectedWeek) =>
+  selectedWeek
+    ? `${selectedWeek.season}-W${selectedWeek.week}`
+    : null;
+
+export const getCompletedTabId = (selectedWeek, activeBetTab) =>
+  `${selectedWeek.season}-W${selectedWeek.week}-${activeBetTab}`;
+
+export const isActiveBetTabDone = (
+  completedTabs,
+  selectedWeek,
+  activeBetTab
+) => {
+  const selectedWeekKey = getWeekKey(selectedWeek);
+  return Boolean(
+    selectedWeekKey &&
+      completedTabs[selectedWeekKey]?.[activeBetTab] === true
+  );
+};
+
 const getCurrentWeekNumber = () => {
   const now = new Date();
   const oneJan = new Date(now.getFullYear(), 0, 1);
@@ -160,6 +215,9 @@ export default function App() {
   const [selectedWeek, setSelectedWeek] = useState(null);
   const [loadError, setLoadError] = useState(null);
   const [activeBetTab, setActiveBetTab] = useState("Guy");
+  const [isDoneConfirmOpen, setIsDoneConfirmOpen] = useState(false);
+  const [completedTabs, setCompletedTabs] = useState({});
+  const [completedTabRecords, setCompletedTabRecords] = useState({});
 
   // Hämtar matcher för vald vecka
   const fetchMatches = async (weekObj) => {
@@ -204,6 +262,33 @@ export default function App() {
     }
   };
 
+  const fetchCompletedTabs = async () => {
+    try {
+      const res = await API.graphql({ query: listCompletedTabs });
+      const completedByWeek = {};
+      const recordsByWeek = {};
+
+      res.data.listCompletedTabs.items.forEach((record) => {
+        const weekKey = `${record.season}-W${record.week}`;
+        if (!completedByWeek[weekKey]) completedByWeek[weekKey] = {};
+        if (!recordsByWeek[weekKey]) recordsByWeek[weekKey] = {};
+
+        if (record.completed) {
+          completedByWeek[weekKey][record.person] = true;
+        }
+        recordsByWeek[weekKey][record.person] = record;
+      });
+
+      setCompletedTabs(completedByWeek);
+      setCompletedTabRecords(recordsByWeek);
+    } catch (error) {
+      console.error("Error fetching completed tabs:", error);
+      setLoadError(
+        `Kunde inte hämta klarmarkeringar: ${getGraphqlErrorMessage(error)}`
+      );
+    }
+  };
+
 
   // Hämtar unika veckor+säsonger
   const fetchWeeks = useCallback(async () => {
@@ -240,6 +325,7 @@ export default function App() {
   useEffect(() => {
     fetchWeeks();   // <-- hämta veckorna vid mount
     fetchBets();    // hämta bets
+    fetchCompletedTabs();
   }, [fetchWeeks]);
 
   // När selectedWeek ändras => hämta matcher
@@ -249,12 +335,8 @@ export default function App() {
     }
   }, [selectedWeek,]);
 
-
-
-
-
-
   const handleBet = async (matchId, personIndex, choice) => {
+    if (isActiveBetTabDone(completedTabs, selectedWeek, activeBetTab)) return;
     //if personIndex is EXTRA_BET_INDEX and choice is already selected set personIndex +1
     if (personIndex >= EXTRA_BET_INDEX
     ) {
@@ -300,6 +382,7 @@ export default function App() {
   };
 
   const handleBet_extra = async (matchId, choice) => {
+    if (isActiveBetTabDone(completedTabs, selectedWeek, activeBetTab)) return;
 
     let bet_index = -1;
 
@@ -387,6 +470,74 @@ export default function App() {
   };
 
   const hasResults = matches.some((match) => getMatchResultChoice(match));
+  const activeBetTabComplete = isActiveBetTabComplete(
+    matches,
+    bets,
+    activeBetTab
+  );
+  const selectedWeekKey = getWeekKey(selectedWeek);
+  const activeBetTabDone = isActiveBetTabDone(
+    completedTabs,
+    selectedWeek,
+    activeBetTab
+  );
+
+  const markActiveBetTabDone = async () => {
+    if (!selectedWeekKey || !activeBetTabComplete) return;
+
+    const existingRecord =
+      completedTabRecords[selectedWeekKey]?.[activeBetTab];
+
+    try {
+      let record;
+      if (existingRecord) {
+        const res = await API.graphql({
+          query: updateCompletedTab,
+          variables: {
+            input: {
+              id: existingRecord.id,
+              completed: true,
+            },
+          },
+        });
+        record = res.data.updateCompletedTab;
+      } else {
+        const res = await API.graphql({
+          query: createCompletedTab,
+          variables: {
+            input: {
+              id: getCompletedTabId(selectedWeek, activeBetTab),
+              season: selectedWeek.season,
+              week: selectedWeek.week,
+              person: activeBetTab,
+              completed: true,
+            },
+          },
+        });
+        record = res.data.createCompletedTab;
+      }
+
+      setCompletedTabs((prev) => ({
+        ...prev,
+        [selectedWeekKey]: {
+          ...prev[selectedWeekKey],
+          [activeBetTab]: true,
+        },
+      }));
+      setCompletedTabRecords((prev) => ({
+        ...prev,
+        [selectedWeekKey]: {
+          ...prev[selectedWeekKey],
+          [activeBetTab]: record,
+        },
+      }));
+    } catch (error) {
+      console.error("Error marking tab done:", error);
+      setLoadError(
+        `Kunde inte markera ${activeBetTab} som klar: ${getGraphqlErrorMessage(error)}`
+      );
+    }
+  };
 
   return (
     <main className="app-shell">
@@ -435,6 +586,9 @@ export default function App() {
         <div className="tab-group" role="group" aria-label="Välj vem du tippar för">
           {["Tomas", "Guy", "Gemensam"].map((tab) => {
             const resultSummary = getResultSummary(matches, bets, tab);
+            const tabDone =
+              selectedWeekKey &&
+              completedTabs[selectedWeekKey]?.[tab] === true;
             return (
               <button
                 key={tab}
@@ -448,6 +602,7 @@ export default function App() {
                 onClick={() => setActiveBetTab(tab)}
               >
                 <span>{tab}</span>
+                {tabDone && <span aria-label={`${tab} är klar`}>✓</span>}
                 {hasResults && (
                   <span className="tab-result-note">
                     {resultSummary.correct} av {resultSummary.total} rätt
@@ -457,7 +612,54 @@ export default function App() {
             );
           })}
         </div>
+
+        <button
+          type="button"
+          className={`done-button${activeBetTabDone ? " done" : ""}`}
+          disabled={!activeBetTabComplete || activeBetTabDone}
+          onClick={() => setIsDoneConfirmOpen(true)}
+        >
+          {activeBetTabDone ? "Klar ✓" : "Klar"}
+        </button>
       </section>
+
+      {isDoneConfirmOpen && (
+        <div className="modal-backdrop" role="presentation">
+          <section
+            className="confirm-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="done-confirm-title"
+            aria-describedby="done-confirm-description"
+          >
+            <h2 id="done-confirm-title">Är du säker?</h2>
+            <p id="done-confirm-description">
+              Markera {activeBetTab}-tipsen som klara för vecka{" "}
+              {selectedWeek?.week}?
+            </p>
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="modal-cancel"
+                autoFocus
+                onClick={() => setIsDoneConfirmOpen(false)}
+              >
+                Avbryt
+              </button>
+              <button
+                type="button"
+                className="modal-confirm"
+                onClick={async () => {
+                  setIsDoneConfirmOpen(false);
+                  await markActiveBetTabDone();
+                }}
+              >
+                Ja, markera som klar
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {activeBetTab === "Gemensam" && (
         <div className="legend" aria-label="Förklaring av färger">
@@ -526,6 +728,7 @@ export default function App() {
                       aria-label={`Välj ${choice}`}
                       onClick={() => handleBet_extra(match.id, choice)}
                       style={isChosen(match.id, choice)}
+                      disabled={activeBetTabDone}
                     >
                       {choice}
                     </button>
@@ -542,6 +745,7 @@ export default function App() {
                         aria-pressed={selected}
                         aria-label={`Välj ${choice}`}
                         onClick={() => handleBet(match.id, personIndex, choice)}
+                        disabled={activeBetTabDone}
                         style={getPersonalBetChoiceStyle(
                           match,
                           bets,

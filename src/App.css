@@ -172,9 +172,91 @@ h1 {
 
 .tab-button:focus-visible,
 .choice-button:focus-visible,
-.controls select:focus-visible {
+.controls select:focus-visible,
+.done-button:focus-visible,
+.modal-actions button:focus-visible {
   outline: 4px solid #ffbf47;
   outline-offset: 3px;
+}
+
+.done-button {
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  background: white;
+  color: var(--green-dark);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.done-button:hover:not(:disabled) {
+  background: var(--green-light);
+}
+
+.done-button.done,
+.done-button:disabled {
+  background: var(--green);
+  color: white;
+  cursor: default;
+  opacity: 0.65;
+}
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(23, 33, 28, 0.72);
+}
+
+.confirm-modal {
+  width: min(100%, 460px);
+  padding: 28px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 20px 60px rgba(23, 33, 28, 0.35);
+}
+
+.confirm-modal h2 {
+  margin: 0 0 12px;
+  font-size: 1.7rem;
+}
+
+.confirm-modal p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.modal-actions button {
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modal-cancel {
+  border: 2px solid #78877f;
+  background: white;
+  color: var(--ink);
+}
+
+.modal-confirm {
+  border: 2px solid var(--green);
+  background: var(--green);
+  color: white;
 }
 
 .legend {
@@ -297,6 +379,11 @@ h1 {
   max-width: 150px;
   padding: 12px 24px;
   font-size: 1.45rem;
+}
+
+.choice-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
 }
 
 @media (max-width: 620px) {
