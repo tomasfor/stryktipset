@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import App, {
   calculateCost,
-  getActiveBetIndexes,
+  canMarkActiveBetTabDone,
   getCompletedTabId,
   getMatchResultChoice,
   getWeekKey,
@@ -11,7 +11,6 @@ import App, {
   isCorrectGemensamBet,
   isCorrectMatchBet,
   isCorrectPersonalBet,
-  isActiveBetTabComplete,
   isActiveBetTabDone,
 } from './App';
 
@@ -44,28 +43,7 @@ test('ignores missing and cleared selections', () => {
   expect(calculateCost(matches, bets)).toBe(1);
 });
 
-test('checks when the active tab has a bet for every match', () => {
-  const matches = [{ id: 'match-1' }, { id: 'match-2' }];
-  const bets = {
-    'match-1': { 1: '1' },
-    'match-2': { 1: 'X' },
-  };
-
-  expect(isActiveBetTabComplete(matches, bets, 'Tomas')).toBe(true);
-  expect(
-    isActiveBetTabComplete(matches, { 'match-1': { 1: '1' } }, 'Tomas')
-  ).toBe(false);
-  expect(
-    isActiveBetTabComplete(
-      matches,
-      {
-        'match-1': { 2: '1' },
-        'match-2': { 4: '2' },
-      },
-      'Gemensam'
-    )
-  ).toBe(true);
-  expect(getActiveBetIndexes('Gemensam')).toEqual([2, 3, 4]);
+test('uses a stable week key and done state', () => {
   expect(getWeekKey({ season: '2026/27', week: 50 })).toBe('2026/27-W50');
   expect(
     getCompletedTabId({ season: '2026/27', week: 50 }, 'Gemensam')
@@ -84,6 +62,12 @@ test('checks when the active tab has a bet for every match', () => {
       'Guy'
     )
   ).toBe(false);
+});
+
+test('requires Gemensam to have a 192 kr cost', () => {
+  expect(canMarkActiveBetTabDone('Gemensam', 192)).toBe(true);
+  expect(canMarkActiveBetTabDone('Gemensam', 96)).toBe(false);
+  expect(canMarkActiveBetTabDone('Tomas', 96)).toBe(true);
 });
 
 test('excludes red selections from the cost calculation', () => {

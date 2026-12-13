@@ -190,15 +190,33 @@ h1 {
   cursor: pointer;
 }
 
+.done-help {
+  margin: 0;
+  color: #821515;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.done-help.ready {
+  color: var(--green-dark);
+}
+
 .done-button:hover:not(:disabled) {
   background: var(--green-light);
 }
 
-.done-button.done,
-.done-button:disabled {
+.done-button.done {
   background: var(--green);
   color: white;
   cursor: default;
+  opacity: 0.65;
+}
+
+.done-button:disabled:not(.done) {
+  border-color: #9aa59f;
+  background: #edf1ef;
+  color: #77837d;
+  cursor: not-allowed;
   opacity: 0.65;
 }
 

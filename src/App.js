@@ -145,32 +145,6 @@ export const getPersonalBetChoiceStyle = (
     : { backgroundColor: "#b91c1c", color: "white" };
 };
 
-export const getActiveBetIndexes = (activeBetTab) => {
-  if (activeBetTab === "Gemensam") {
-    return personse_extended
-      .slice(EXTRA_BET_INDEX)
-      .map((person) => personse_extended.indexOf(person));
-  }
-
-  const personIndex = persons.indexOf(activeBetTab);
-  return personIndex >= 0 ? [personIndex] : [];
-};
-
-export const isActiveBetTabComplete = (
-  matches,
-  bets,
-  activeBetTab
-) => {
-  const activeBetIndexes = getActiveBetIndexes(activeBetTab);
-  if (matches.length === 0 || activeBetIndexes.length === 0) return false;
-
-  return matches.every((match) =>
-    activeBetIndexes.some((personIndex) =>
-      ["1", "X", "2"].includes(bets[match.id]?.[personIndex])
-    )
-  );
-};
-
 export const getWeekKey = (selectedWeek) =>
   selectedWeek
     ? `${selectedWeek.season}-W${selectedWeek.week}`
@@ -190,6 +164,9 @@ export const isActiveBetTabDone = (
       completedTabs[selectedWeekKey]?.[activeBetTab] === true
   );
 };
+
+export const canMarkActiveBetTabDone = (activeBetTab, cost) =>
+  activeBetTab !== "Gemensam" || cost === 192;
 
 const getCurrentWeekNumber = () => {
   const now = new Date();
@@ -434,7 +411,6 @@ export default function App() {
     } catch (err) {
       console.error("Error saving bet:", err);
     }
-    fetchBets();
   };
 
   const isChosen = (matchId, choice) => {
@@ -469,21 +445,18 @@ export default function App() {
     return calculateCost(matches, bets);
   };
 
+  const currentCost = calc_cost();
   const hasResults = matches.some((match) => getMatchResultChoice(match));
-  const activeBetTabComplete = isActiveBetTabComplete(
-    matches,
-    bets,
-    activeBetTab
-  );
   const selectedWeekKey = getWeekKey(selectedWeek);
   const activeBetTabDone = isActiveBetTabDone(
     completedTabs,
     selectedWeek,
     activeBetTab
   );
+  const canMarkDone = canMarkActiveBetTabDone(activeBetTab, currentCost);
 
   const markActiveBetTabDone = async () => {
-    if (!selectedWeekKey || !activeBetTabComplete) return;
+    if (!selectedWeekKey || !canMarkDone) return;
 
     const existingRecord =
       completedTabRecords[selectedWeekKey]?.[activeBetTab];
@@ -551,9 +524,9 @@ export default function App() {
             </p>
           )}
         </div>
-        <div className="cost-card" aria-label={`Total kostnad: ${calc_cost()} kronor`}>
+        <div className="cost-card" aria-label={`Total kostnad: ${currentCost} kronor`}>
           <span>Total kostnad</span>
-          <strong>{calc_cost()} kr</strong>
+          <strong>{currentCost} kr</strong>
         </div>
       </header>
 
@@ -613,10 +586,23 @@ export default function App() {
           })}
         </div>
 
+        {activeBetTab === "Gemensam" && (
+          <p
+            id="gemensam-cost-help"
+            className={`done-help${canMarkDone ? " ready" : ""}`}
+          >
+            Gemensam måste ha genererat exakt 192 kr i kostnad.
+            {" "}Nuvarande kostnad: {currentCost} kr.
+          </p>
+        )}
+
         <button
           type="button"
           className={`done-button${activeBetTabDone ? " done" : ""}`}
-          disabled={!activeBetTabComplete || activeBetTabDone}
+          disabled={activeBetTabDone || !canMarkDone}
+          aria-describedby={
+            activeBetTab === "Gemensam" ? "gemensam-cost-help" : undefined
+          }
           onClick={() => setIsDoneConfirmOpen(true)}
         >
           {activeBetTabDone ? "Klar ✓" : "Klar"}
