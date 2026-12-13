@@ -75,6 +75,20 @@ export const getMatchResultChoice = (match) => {
   return home > away ? "1" : "2";
 };
 
+export const shouldShowUpdatedAt = (match, now = new Date()) => {
+  if (
+    !match.updatedAt ||
+    match.status === "Slut" ||
+    match.status === "Inställd" ||
+    match.status === "Ej startad"
+  ) {
+    return false;
+  }
+
+  const matchStart = new Date(match.datetime);
+  return Number.isNaN(matchStart.getTime()) || matchStart <= now;
+};
+
 export const isCorrectPersonalBet = (match, bets) => {
   const resultChoice = getMatchResultChoice(match);
   if (!resultChoice) return false;
@@ -688,7 +702,7 @@ export default function App() {
                     <strong>{match.scoreHome} – {match.scoreAway}</strong>
                   )}
                   {match.status && <span>{match.status}</span>}
-                  {match.updatedAt && (
+                  {shouldShowUpdatedAt(match) && (
                     <small>
                       Senast uppdaterat:{" "}
                       {new Date(match.updatedAt).toLocaleString("sv-SE", {

@@ -12,6 +12,7 @@ import App, {
   isCorrectMatchBet,
   isCorrectPersonalBet,
   isActiveBetTabDone,
+  shouldShowUpdatedAt,
 } from './App';
 
 jest.mock('./amplify', () => ({
@@ -84,6 +85,63 @@ test('determines the result choice from match scores', () => {
   expect(getMatchResultChoice({ scoreHome: '1', scoreAway: '1' })).toBe('X');
   expect(getMatchResultChoice({ scoreHome: '0', scoreAway: '2' })).toBe('2');
   expect(getMatchResultChoice({ scoreHome: null, scoreAway: '2' })).toBeNull();
+});
+
+test('shows update timestamps only for started, unfinished matches', () => {
+  const updatedAt = '2026-12-13T15:22:00Z';
+  const now = new Date('2026-12-13T15:30:00Z');
+
+  expect(
+    shouldShowUpdatedAt(
+      {
+        status: 'Pågår',
+        datetime: '2026-12-13T15:00:00Z',
+        updatedAt,
+      },
+      now
+    )
+  ).toBe(true);
+  expect(
+    shouldShowUpdatedAt(
+      {
+        status: 'Slut',
+        datetime: '2026-12-13T15:00:00Z',
+        updatedAt,
+      },
+      now
+    )
+  ).toBe(false);
+  expect(
+    shouldShowUpdatedAt(
+      {
+        status: 'Inställd',
+        datetime: '2026-12-13T15:00:00Z',
+        updatedAt,
+      },
+      now
+    )
+  ).toBe(false);
+  expect(
+    shouldShowUpdatedAt(
+      {
+        status: 'Ej startad',
+        datetime: '2026-12-13T15:00:00Z',
+        updatedAt,
+      },
+      now
+    )
+  ).toBe(false);
+  expect(
+    shouldShowUpdatedAt(
+      {
+        status: null,
+        datetime: '2026-12-13T16:00:00Z',
+        updatedAt,
+      },
+      now
+    )
+  ).toBe(false);
+  expect(shouldShowUpdatedAt({ status: 'Pågår' }, now)).toBe(false);
 });
 
 test('marks a bet correct only when it matches the result', () => {
