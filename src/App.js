@@ -182,6 +182,11 @@ export const isActiveBetTabDone = (
 export const canMarkActiveBetTabDone = (activeBetTab, cost) =>
   activeBetTab !== "Gemensam" || cost === 192;
 
+export const getGemensamChoiceIndicators = (match, bets, choice) => ({
+  tomas: bets[match.id]?.[persons.indexOf("Tomas")] === choice,
+  guy: bets[match.id]?.[persons.indexOf("Guy")] === choice,
+});
+
 const getCurrentWeekNumber = () => {
   const now = new Date();
   const oneJan = new Date(now.getFullYear(), 0, 1);
@@ -721,19 +726,36 @@ export default function App() {
               )}
               <div className="choice-group" role="group" aria-label={`Tips för ${match.home} mot ${match.away}`}>
                 {activeBetTab === "Gemensam" ? (
-                  ["1", "X", "2"].map((choice) => (
-                    <button
-                      key={choice}
-                      type="button"
-                      className="choice-button"
-                      aria-label={`Välj ${choice}`}
-                      onClick={() => handleBet_extra(match.id, choice)}
-                      style={isChosen(match.id, choice)}
-                      disabled={activeBetTabDone}
-                    >
-                      {choice}
-                    </button>
-                  ))
+                  ["1", "X", "2"].map((choice) => {
+                    const indicators = getGemensamChoiceIndicators(
+                      match,
+                      bets,
+                      choice
+                    );
+                    return (
+                      <button
+                        key={choice}
+                        type="button"
+                        className="choice-button"
+                        aria-label={`Välj ${choice}${indicators.tomas ? ", Tomas har valt detta" : ""}${indicators.guy ? ", Guy har valt detta" : ""}`}
+                        onClick={() => handleBet_extra(match.id, choice)}
+                        style={isChosen(match.id, choice)}
+                        disabled={activeBetTabDone}
+                      >
+                        {indicators.tomas && (
+                          <span className="choice-person-note choice-person-note-tomas" aria-hidden="true">
+                            T
+                          </span>
+                        )}
+                        {choice}
+                        {indicators.guy && (
+                          <span className="choice-person-note choice-person-note-guy" aria-hidden="true">
+                            G
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })
                 ) : (
                   ["1", "X", "2"].map((choice) => {
                     const personIndex = persons.indexOf(activeBetTab);

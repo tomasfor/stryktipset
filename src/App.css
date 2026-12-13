@@ -410,11 +410,35 @@ h1 {
 }
 
 .choice-button {
+  position: relative;
   flex: 1;
   max-width: 150px;
   min-height: 40px;
   padding: 4px 24px;
   font-size: 1.45rem;
+}
+
+.choice-person-note {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--green-dark);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--green-dark);
+  font-size: 0.65rem;
+  line-height: 14px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.choice-person-note-tomas {
+  left: 6px;
+}
+
+.choice-person-note-guy {
+  right: 6px;
 }
 
 .choice-button:disabled {

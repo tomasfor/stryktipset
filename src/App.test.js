@@ -3,6 +3,7 @@ import App, {
   calculateCost,
   canMarkActiveBetTabDone,
   getCompletedTabId,
+  getGemensamChoiceIndicators,
   getMatchResultChoice,
   getWeekKey,
   getPersonalBetChoiceStyle,
@@ -69,6 +70,32 @@ test('requires Gemensam to have a 192 kr cost', () => {
   expect(canMarkActiveBetTabDone('Gemensam', 192)).toBe(true);
   expect(canMarkActiveBetTabDone('Gemensam', 96)).toBe(false);
   expect(canMarkActiveBetTabDone('Tomas', 96)).toBe(true);
+});
+
+test('identifies Tomas and Guy choices for Gemensam indicators', () => {
+  const match = { id: 'match-1' };
+  const bets = {
+    'match-1': { 0: 'X', 1: 'X' },
+  };
+
+  expect(getGemensamChoiceIndicators(match, bets, 'X')).toEqual({
+    tomas: true,
+    guy: true,
+  });
+  expect(getGemensamChoiceIndicators(match, bets, '1')).toEqual({
+    tomas: false,
+    guy: false,
+  });
+
+  bets['match-1'] = { 0: 'X', 1: '1' };
+  expect(getGemensamChoiceIndicators(match, bets, 'X')).toEqual({
+    tomas: false,
+    guy: true,
+  });
+  expect(getGemensamChoiceIndicators(match, bets, '1')).toEqual({
+    tomas: true,
+    guy: false,
+  });
 });
 
 test('excludes red selections from the cost calculation', () => {
