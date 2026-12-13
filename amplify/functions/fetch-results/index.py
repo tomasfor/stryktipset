@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -11,6 +12,8 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0",
     "Accept": "application/json",
 }
+ENDED_STATUSES = {"Slut", "Inställd"}
+STOCKHOLM_TIMEZONE = ZoneInfo("Europe/Stockholm")
 
 
 def parse_score(value):
@@ -108,6 +111,64 @@ def get_result(draw_number=None):
     return parse_result_payload(payload, draw_number)
 
 
+def get_current_week(now=None):
+    current_time = now or datetime.now(STOCKHOLM_TIMEZONE)
+    if current_time.tzinfo is None:
+        current_time = current_time.replace(tzinfo=STOCKHOLM_TIMEZONE)
+    else:
+        current_time = current_time.astimezone(STOCKHOLM_TIMEZONE)
+
+    week = current_time.isocalendar().week
+    season_start = current_time.year if current_time.month >= 7 else current_time.year - 1
+    season = f"{season_start}/{str(season_start + 1)[-2:]}"
+    return season, week
+
+
+def all_games_ended(table, draw_number=None, now=None):
+    scan_kwargs = {
+        "ProjectionExpression": "id, #status",
+        "ExpressionAttributeNames": {"#status": "status"},
+    }
+
+    if draw_number is None:
+        season, week = get_current_week(now)
+        scan_kwargs.update(
+            {
+                "FilterExpression": "season=:season AND #week=:week",
+                "ExpressionAttributeNames": {
+                    "#status": "status",
+                    "#week": "week",
+                },
+                "ExpressionAttributeValues": {
+                    ":season": season,
+                    ":week": week,
+                },
+            }
+        )
+    else:
+        scan_kwargs.update(
+            {
+                "FilterExpression": "begins_with(id,:drawPrefix)",
+                "ExpressionAttributeValues": {
+                    ":drawPrefix": f"{draw_number}_",
+                },
+            }
+        )
+
+    match_count = 0
+    while True:
+        response = table.scan(**scan_kwargs)
+        items = response.get("Items", [])
+        match_count += len(items)
+        if any(item.get("status") not in ENDED_STATUSES for item in items):
+            return False
+        if "LastEvaluatedKey" not in response:
+            break
+        scan_kwargs["ExclusiveStartKey"] = response["LastEvaluatedKey"]
+
+    return match_count > 0
+
+
 def handler(event, context):
     raw_draw_number = event.get("drawNumber") if isinstance(event, dict) else None
     draw_number = None
@@ -146,6 +207,31 @@ def handler(event, context):
             "body": json.dumps({"error": "MATCH_TABLE_NAME is not configured."}),
         }
 
+    import boto3
+    from botocore.exceptions import BotoCoreError, ClientError
+
+    table = boto3.resource("dynamodb").Table(table_name)
+    try:
+        matches_have_ended = all_games_ended(table, draw_number)
+    except (BotoCoreError, ClientError) as error:
+        print(f"Failed to check completed matches: {error}")
+        return {
+            "statusCode": 500,
+            "body": json.dumps({"error": f"Could not check completed matches: {error}"}),
+        }
+
+    if matches_have_ended:
+        return {
+            "statusCode": 200,
+            "body": json.dumps(
+                {
+                    "drawNumber": draw_number,
+                    "matches": [],
+                    "skipped": True,
+                }
+            ),
+        }
+
     try:
         resolved_draw_number, matches = get_result(draw_number)
     except (HTTPError, URLError, TimeoutError, ValueError) as error:
@@ -155,10 +241,6 @@ def handler(event, context):
             "body": json.dumps({"error": f"Could not fetch result: {error}"}),
         }
 
-    import boto3
-    from botocore.exceptions import BotoCoreError, ClientError
-
-    table = boto3.resource("dynamodb").Table(table_name)
     now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     results = []
 
