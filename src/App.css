@@ -346,8 +346,17 @@ h1 {
   background: var(--green-light);
 }
 
+.match-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
 .match-number {
-  margin-bottom: 8px;
+  margin: 0;
   color: var(--green-dark);
   font-size: 1.05rem;
   font-weight: 800;
@@ -356,13 +365,13 @@ h1 {
 }
 
 .match-card h2 {
-  margin: 0;
+  margin: 0 0 22px;
   font-size: clamp(1.35rem, 4vw, 1.8rem);
   line-height: 1.25;
 }
 
 .match-time {
-  margin: 10px 0 22px;
+  margin: 0;
   color: var(--muted);
   font-size: 1.1rem;
   text-transform: capitalize;
@@ -436,6 +445,15 @@ h1 {
 
   .match-card {
     padding: 20px 14px;
+  }
+
+  .match-meta {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .match-card h2 {
+    margin-bottom: 18px;
   }
 
   .choice-button {

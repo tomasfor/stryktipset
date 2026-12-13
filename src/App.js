@@ -678,17 +678,21 @@ export default function App() {
                 isCorrectBet(match, bets, activeBetTab) ? "correct" : "",
               ].filter(Boolean).join(" ")}
             >
-              <div className="match-number">Match {match.roundId + 1}</div>
+              <div className="match-meta">
+                <div className="match-number">
+                  Match {match.roundId + 1},
+                </div>
+                <p className="match-time">
+                  {new Date(match.datetime).toLocaleString("sv-SE", {
+                    weekday: "long",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    day: "2-digit",
+                    month: "short",
+                  })}
+                </p>
+              </div>
               <h2>{match.home} – {match.away}</h2>
-              <p className="match-time">
-                {new Date(match.datetime).toLocaleString("sv-SE", {
-                  weekday: "long",
-                  hour: "2-digit",
-                  minute: "2-digit",
-                  day: "2-digit",
-                  month: "short",
-                })}
-              </p>
               {((match.scoreHome !== undefined &&
                 match.scoreHome !== null &&
                 match.scoreAway !== undefined &&
