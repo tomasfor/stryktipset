@@ -191,7 +191,7 @@ export default function App() {
   const [weeks, setWeeks] = useState([]);
   const [selectedWeek, setSelectedWeek] = useState(null);
   const [loadError, setLoadError] = useState(null);
-  const [activeBetTab, setActiveBetTab] = useState("Guy");
+  const [activeBetTab, setActiveBetTab] = useState("Gemensam");
   const [isDoneConfirmOpen, setIsDoneConfirmOpen] = useState(false);
   const [completedTabs, setCompletedTabs] = useState({});
   const [completedTabRecords, setCompletedTabRecords] = useState({});
@@ -586,23 +586,10 @@ export default function App() {
           })}
         </div>
 
-        {activeBetTab === "Gemensam" && (
-          <p
-            id="gemensam-cost-help"
-            className={`done-help${canMarkDone ? " ready" : ""}`}
-          >
-            Gemensam måste ha genererat exakt 192 kr i kostnad.
-            {" "}Nuvarande kostnad: {currentCost} kr.
-          </p>
-        )}
-
         <button
           type="button"
           className={`done-button${activeBetTabDone ? " done" : ""}`}
-          disabled={activeBetTabDone || !canMarkDone}
-          aria-describedby={
-            activeBetTab === "Gemensam" ? "gemensam-cost-help" : undefined
-          }
+          disabled={activeBetTabDone}
           onClick={() => setIsDoneConfirmOpen(true)}
         >
           {activeBetTabDone ? "Klar ✓" : "Klar"}
@@ -623,6 +610,15 @@ export default function App() {
               Markera {activeBetTab}-tipsen som klara för vecka{" "}
               {selectedWeek?.week}?
             </p>
+            {activeBetTab === "Gemensam" && (
+              <p
+                id="gemensam-cost-help"
+                className={`done-help${canMarkDone ? " ready" : ""}`}
+              >
+                Gemensam måste ha genererat exakt 192 kr i kostnad.
+                {" "}Nuvarande kostnad: {currentCost} kr.
+              </p>
+            )}
             <div className="modal-actions">
               <button
                 type="button"
@@ -635,6 +631,7 @@ export default function App() {
               <button
                 type="button"
                 className="modal-confirm"
+                disabled={!canMarkDone}
                 onClick={async () => {
                   setIsDoneConfirmOpen(false);
                   await markActiveBetTabDone();

@@ -191,7 +191,7 @@ h1 {
 }
 
 .done-help {
-  margin: 0;
+  margin: 16px 0 0;
   color: #821515;
   font-size: 1rem;
   font-weight: 700;
@@ -275,6 +275,13 @@ h1 {
   border: 2px solid var(--green);
   background: var(--green);
   color: white;
+}
+
+.modal-confirm:disabled {
+  border-color: #9aa59f;
+  background: #9aa59f;
+  cursor: not-allowed;
+  opacity: 0.65;
 }
 
 .legend {
