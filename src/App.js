@@ -187,6 +187,70 @@ export const getGemensamChoiceIndicators = (match, bets, choice) => ({
   guy: bets[match.id]?.[persons.indexOf("Guy")] === choice,
 });
 
+const getCopyBlocks = (choices) => {
+  if (choices.length === 13) {
+    return [
+      choices.slice(0, 3),
+      choices.slice(3, 6),
+      choices.slice(6, 9),
+      choices.slice(9, 13),
+    ];
+  }
+
+  const blocks = [];
+  for (let index = 0; index < choices.length; index += 3) {
+    blocks.push(choices.slice(index, index + 3));
+  }
+  return blocks;
+};
+
+export const getBetCopyText = (matches, bets, selectedWeek, activeBetTab) => {
+  const sortedMatches = [...matches].sort((a, b) => a.roundId - b.roundId);
+
+  if (activeBetTab === "Gemensam") {
+    const matchChoices = sortedMatches.map((match) => {
+      const matchBets = bets[match.id] ?? {};
+      const personChoices = new Set(
+        persons
+          .map((person) => matchBets[persons.indexOf(person)])
+          .filter((choice) => choice === "1" || choice === "X" || choice === "2")
+      );
+      const commonChoices = new Set(
+        ["1", "X", "2"].filter(
+          (choice, choiceOffset) =>
+            matchBets[EXTRA_BET_INDEX + choiceOffset] === choice
+        )
+      );
+
+      const choices = ["1", "X", "2"].filter(
+        (choice) =>
+          (personChoices.has(choice) || commonChoices.has(choice)) &&
+          !(personChoices.has(choice) && commonChoices.has(choice))
+      );
+      return choices
+        .map((choice) => (choice === "X" ? "x" : choice))
+        .join("") || "-";
+    });
+
+    const blocks = getCopyBlocks(matchChoices).map((block) =>
+      block.join("\n")
+    );
+    return `Vår rad:\n${blocks.join("\n\n")}`;
+  }
+
+  const personIndex = persons.indexOf(activeBetTab);
+  const matchChoices = sortedMatches.map((match) => {
+    const choice = bets[match.id]?.[personIndex];
+    if (choice === "1" || choice === "2") return choice;
+    return choice === "X" ? "x" : "-";
+  });
+
+  const blocks = getCopyBlocks(matchChoices).map((block) =>
+    block.join("")
+  );
+  return `Min rad:\n${blocks.join(" ")}`;
+};
+
 const getCurrentWeekNumber = () => {
   const now = new Date();
   const oneJan = new Date(now.getFullYear(), 0, 1);
@@ -214,6 +278,7 @@ export default function App() {
   const [isDoneConfirmOpen, setIsDoneConfirmOpen] = useState(false);
   const [completedTabs, setCompletedTabs] = useState({});
   const [completedTabRecords, setCompletedTabRecords] = useState({});
+  const [copyStatus, setCopyStatus] = useState("");
 
   // Hämtar matcher för vald vecka
   const fetchMatches = async (weekObj) => {
@@ -531,6 +596,30 @@ export default function App() {
     }
   };
 
+  const copyActiveBet = async () => {
+    const text = getBetCopyText(matches, bets, selectedWeek, activeBetTab);
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (!copied) throw new Error("Kopiering stöds inte");
+      }
+      setCopyStatus("Kopierat");
+    } catch (error) {
+      console.error("Error copying bet:", error);
+      setCopyStatus("Kunde inte kopiera");
+    }
+  };
+
   return (
     <main className="app-shell">
       <header className="app-header">
@@ -562,6 +651,7 @@ export default function App() {
           value={selectedWeek ? `${selectedWeek.season}-W${selectedWeek.week}` : ""}
           onChange={(e) => {
             const [season, week] = e.target.value.split("-W");
+            setCopyStatus("");
             setSelectedWeek({ season, week: parseInt(week, 10) });
           }}
         >
@@ -591,7 +681,10 @@ export default function App() {
                   tab === "Gemensam" ? "common-tab" : "",
                 ].filter(Boolean).join(" ")}
                 aria-pressed={activeBetTab === tab}
-                onClick={() => setActiveBetTab(tab)}
+                onClick={() => {
+                  setCopyStatus("");
+                  setActiveBetTab(tab);
+                }}
               >
                 <span>{tab}</span>
                 {tabDone && <span aria-label={`${tab} är klar`}>✓</span>}
@@ -605,14 +698,26 @@ export default function App() {
           })}
         </div>
 
-        <button
-          type="button"
-          className={`done-button${activeBetTabDone ? " done" : ""}`}
-          disabled={activeBetTabDone}
-          onClick={() => setIsDoneConfirmOpen(true)}
-        >
-          {activeBetTabDone ? "Klar ✓" : "Klar"}
-        </button>
+        <div className="done-actions">
+          <button
+            type="button"
+            className={`done-button${activeBetTabDone ? " done" : ""}`}
+            disabled={activeBetTabDone}
+            onClick={() => setIsDoneConfirmOpen(true)}
+          >
+            {activeBetTabDone ? "Klar ✓" : "Klar"}
+          </button>
+          {activeBetTabDone && (
+            <button
+              type="button"
+              className="copy-button"
+              onClick={copyActiveBet}
+              aria-live="polite"
+            >
+              {copyStatus || "Kopiera"}
+            </button>
+          )}
+        </div>
       </section>
 
       {isDoneConfirmOpen && (

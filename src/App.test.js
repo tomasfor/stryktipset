@@ -4,6 +4,7 @@ import App, {
   canMarkActiveBetTabDone,
   getCompletedTabId,
   getGemensamChoiceIndicators,
+  getBetCopyText,
   getMatchResultChoice,
   getWeekKey,
   getPersonalBetChoiceStyle,
@@ -70,6 +71,47 @@ test('requires Gemensam to have a 192 kr cost', () => {
   expect(canMarkActiveBetTabDone('Gemensam', 192)).toBe(true);
   expect(canMarkActiveBetTabDone('Gemensam', 96)).toBe(false);
   expect(canMarkActiveBetTabDone('Tomas', 96)).toBe(true);
+});
+
+test('formats the active bet for copying', () => {
+  const matches = [
+    { id: 'match-1', roundId: 0 },
+    { id: 'match-2', roundId: 1 },
+  ];
+  const bets = {
+    'match-1': { 0: '1', 1: 'X', 2: 'X', 3: '2' },
+    'match-2': { 0: '2', 1: '1', 2: '1', 4: '2' },
+  };
+  const week = { season: '2026/27', week: 50 };
+
+  expect(getBetCopyText(matches, bets, week, 'Tomas')).toBe(
+    'Min rad:\nx1'
+  );
+  expect(getBetCopyText(matches, bets, week, 'Gemensam')).toBe(
+    'Vår rad:\n1x\n-'
+  );
+});
+
+test('groups 13 copied match choices into stryktipset rows', () => {
+  const matches = Array.from({ length: 13 }, (_, index) => ({
+    id: `match-${index + 1}`,
+    roundId: index,
+  }));
+  const bets = Object.fromEntries(
+    matches.map((match, index) => [
+      match.id,
+      index % 2 === 0
+        ? { 1: '1', 2: 'X', 3: '1', 4: '2' }
+        : { 1: 'X', 2: '1', 3: 'X' },
+    ])
+  );
+
+  expect(getBetCopyText(matches, bets, null, 'Tomas')).toBe(
+    'Min rad:\n1x1 x1x 1x1 x1x1'
+  );
+  expect(getBetCopyText(matches, bets, null, 'Gemensam')).toBe(
+    'Vår rad:\n12\n1\n12\n\n1\n12\n1\n\n12\n1\n12\n\n1\n12\n1\n12'
+  );
 });
 
 test('identifies Tomas and Guy choices for Gemensam indicators', () => {
