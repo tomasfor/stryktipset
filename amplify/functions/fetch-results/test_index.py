@@ -112,6 +112,7 @@ class AllGamesEndedTests(unittest.TestCase):
 
 
 class HandlerTests(unittest.TestCase):
+    @patch("index.get_current_draw_number", return_value=4984)
     @patch("index.get_result")
     @patch("index.all_games_ended", return_value=True)
     @patch("boto3.resource")
@@ -120,6 +121,7 @@ class HandlerTests(unittest.TestCase):
         resource,
         all_games_ended,
         get_result,
+        get_current_draw_number,
     ):
         table = resource.return_value.Table.return_value
 
@@ -127,7 +129,8 @@ class HandlerTests(unittest.TestCase):
             response = index.handler({}, None)
 
         self.assertEqual(response["statusCode"], 200)
-        all_games_ended.assert_called_once_with(table, None)
+        get_current_draw_number.assert_called_once_with(table)
+        all_games_ended.assert_called_once_with(table, 4984)
         get_result.assert_not_called()
 
 

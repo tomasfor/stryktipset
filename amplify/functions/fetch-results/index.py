@@ -111,6 +111,108 @@ def get_result(draw_number=None):
     return parse_result_payload(payload, draw_number)
 
 
+def get_live_matches(draw_number):
+    request = Request(f"{API_URL}/{draw_number}", headers=HEADERS)
+
+    with urlopen(request, timeout=20) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+
+    if not isinstance(payload, dict):
+        raise ValueError("Svenska Spel live response was not a JSON object.")
+
+    draw = payload.get("draw")
+    events = draw.get("drawEvents") if isinstance(draw, dict) else None
+    if not isinstance(events, list) or not events:
+        raise ValueError(
+            "Svenska Spel live response did not contain any matches."
+        )
+
+    matches = []
+    for event in events:
+        if not isinstance(event, dict):
+            raise ValueError("Live response contained an invalid event.")
+
+        event_number = event.get("eventNumber")
+        if (
+            isinstance(event_number, bool)
+            or not isinstance(event_number, int)
+            or event_number <= 0
+        ):
+            raise ValueError("Live response contained an invalid eventNumber.")
+
+        match = event.get("match")
+        if not isinstance(match, dict):
+            raise ValueError("Live response contained an invalid match.")
+
+        status = match.get("status") or match.get("sportEventStatus")
+        if not isinstance(status, str) or not status:
+            raise ValueError("Live response contained an invalid match status.")
+
+        cancelled = status == "Inställd"
+        score_home = None
+        score_away = None
+        participants = match.get("participants")
+        if isinstance(participants, list):
+            teams = {
+                participant.get("type"): participant
+                for participant in participants
+                if isinstance(participant, dict)
+            }
+            if not cancelled:
+                home = teams.get("home")
+                away = teams.get("away")
+                if isinstance(home, dict):
+                    score_home = parse_score(home["result"]) if "result" in home else None
+                if isinstance(away, dict):
+                    score_away = parse_score(away["result"]) if "result" in away else None
+
+        matches.append(
+            {
+                "id": f"{draw_number}_{event_number}",
+                "scoreHome": score_home,
+                "scoreAway": score_away,
+                "status": status,
+                "cancelled": cancelled,
+            }
+        )
+
+    return draw_number, matches
+
+
+def get_current_draw_number(table):
+    season, week = get_current_week()
+    print(
+        "Resolving current draw from DynamoDB:"
+        f" season={season}, week={week}"
+    )
+    response = table.scan(
+        FilterExpression="season=:season AND #week=:week",
+        ProjectionExpression="id",
+        ExpressionAttributeNames={"#week": "week"},
+        ExpressionAttributeValues={
+            ":season": season,
+            ":week": week,
+        },
+    )
+
+    draw_numbers = set()
+    for item in response.get("Items", []):
+        match_id = item.get("id")
+        if isinstance(match_id, str) and "_" in match_id:
+            prefix = match_id.split("_", 1)[0]
+            if prefix.isdigit():
+                draw_numbers.add(int(prefix))
+
+    if len(draw_numbers) != 1:
+        raise ValueError(
+            "DynamoDB did not contain exactly one current draw number."
+        )
+
+    draw_number = draw_numbers.pop()
+    print(f"Resolved current draw: draw_number={draw_number}")
+    return draw_number
+
+
 def get_current_week(now=None):
     current_time = now or datetime.now(STOCKHOLM_TIMEZONE)
     if current_time.tzinfo is None:
@@ -225,7 +327,6 @@ def handler(event, context):
                     {"error": "Provide a positive drawNumber in the Lambda event."}
                 ),
             }
-
     table_name = os.environ.get("MATCH_TABLE_NAME")
     if not table_name:
         return {
@@ -233,15 +334,28 @@ def handler(event, context):
             "body": json.dumps({"error": "MATCH_TABLE_NAME is not configured."}),
         }
 
+    import boto3
+    from botocore.exceptions import BotoCoreError, ClientError
+
+    table = boto3.resource("dynamodb").Table(table_name)
+
+    if draw_number is None:
+        try:
+            draw_number = get_current_draw_number(table)
+        except (BotoCoreError, ClientError, ValueError) as error:
+            print(f"Failed to resolve current draw: {error}")
+            return {
+                "statusCode": 502,
+                "body": json.dumps(
+                    {"error": f"Could not resolve current draw: {error}"}
+                ),
+            }
+
     print(
         "Configured table:"
         f" name={table_name}, requested_draw_number={draw_number!r}"
     )
 
-    import boto3
-    from botocore.exceptions import BotoCoreError, ClientError
-
-    table = boto3.resource("dynamodb").Table(table_name)
     try:
         matches_have_ended = all_games_ended(table, draw_number)
         print(
@@ -270,9 +384,8 @@ def handler(event, context):
                 }
             ),
         }
-
     try:
-        resolved_draw_number, matches = get_result(draw_number)
+        resolved_draw_number, matches = get_live_matches(draw_number)
         print(
             "Fetched results from Svenska Spel:"
             f" requested_draw_number={draw_number!r},"
@@ -302,6 +415,20 @@ def handler(event, context):
     for match in matches:
         try:
             if match["cancelled"]:
+                table.update_item(
+                    Key={"id": match["id"]},
+                    UpdateExpression=(
+                        "SET #status=:status, updatedAt=:updatedAt "
+                        "REMOVE scoreHome, scoreAway"
+                    ),
+                    ExpressionAttributeNames={"#status": "status"},
+                    ExpressionAttributeValues={
+                        ":status": match["status"],
+                        ":updatedAt": now,
+                    },
+                    ConditionExpression="attribute_exists(id)",
+                )
+            elif match["scoreHome"] is None or match["scoreAway"] is None:
                 table.update_item(
                     Key={"id": match["id"]},
                     UpdateExpression=(
