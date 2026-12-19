@@ -155,11 +155,33 @@ def all_games_ended(table, draw_number=None, now=None):
             }
         )
 
+    print(
+        "Scanning Match table:"
+        f" filter_expression={scan_kwargs.get('FilterExpression')!r},"
+        f" filter_values={scan_kwargs.get('ExpressionAttributeValues')!r}"
+    )
+
     match_count = 0
+    page_count = 0
     while True:
         response = table.scan(**scan_kwargs)
         items = response.get("Items", [])
         match_count += len(items)
+        page_count += 1
+        print(
+            "Match statuses:"
+            + " "
+            + ", ".join(
+                f"{item.get('id', 'unknown')}={item.get('status', 'unknown')}"
+                for item in items
+            )
+        )
+        print(
+            "Scan page:"
+            f" page={page_count}, item_count={len(items)},"
+            f" cumulative_item_count={match_count},"
+            f" has_more={('LastEvaluatedKey' in response)}"
+        )
         if any(item.get("status") not in ENDED_STATUSES for item in items):
             return False
         if "LastEvaluatedKey" not in response:
@@ -172,6 +194,10 @@ def all_games_ended(table, draw_number=None, now=None):
 def handler(event, context):
     raw_draw_number = event.get("drawNumber") if isinstance(event, dict) else None
     draw_number = None
+    print(
+        "Fetch-results invocation:"
+        f" raw_draw_number={raw_draw_number!r}"
+    )
 
     if raw_draw_number is not None:
         if isinstance(raw_draw_number, bool) or not isinstance(
@@ -207,12 +233,21 @@ def handler(event, context):
             "body": json.dumps({"error": "MATCH_TABLE_NAME is not configured."}),
         }
 
+    print(
+        "Configured table:"
+        f" name={table_name}, requested_draw_number={draw_number!r}"
+    )
+
     import boto3
     from botocore.exceptions import BotoCoreError, ClientError
 
     table = boto3.resource("dynamodb").Table(table_name)
     try:
         matches_have_ended = all_games_ended(table, draw_number)
+        print(
+            "Completed-match check:"
+            f" draw_number={draw_number!r}, matches_have_ended={matches_have_ended}"
+        )
     except (BotoCoreError, ClientError) as error:
         print(f"Failed to check completed matches: {error}")
         return {
@@ -221,6 +256,10 @@ def handler(event, context):
         }
 
     if matches_have_ended:
+        print(
+            "Skipping result fetch:"
+            f" all matches for draw_number={draw_number!r} have ended"
+        )
         return {
             "statusCode": 200,
             "body": json.dumps(
@@ -234,6 +273,22 @@ def handler(event, context):
 
     try:
         resolved_draw_number, matches = get_result(draw_number)
+        print(
+            "Fetched results from Svenska Spel:"
+            f" requested_draw_number={draw_number!r},"
+            f" resolved_draw_number={resolved_draw_number},"
+            f" match_count={len(matches)}"
+        )
+        print(
+            "Fetched match statuses:"
+            + " "
+            + ", ".join(
+                f"{match['id']}={match['status']}"
+                f"(cancelled={match['cancelled']},"
+                f"score={match['scoreHome']}-{match['scoreAway']})"
+                for match in matches
+            )
+        )
     except (HTTPError, URLError, TimeoutError, ValueError) as error:
         print(f"Failed to fetch result: {error}")
         return {
@@ -276,6 +331,7 @@ def handler(event, context):
                     },
                     ConditionExpression="attribute_exists(id)",
                 )
+            print(f"Updated match {match['id']}: status={match['status']}")
             results.append({"match": match["id"], "status": "success"})
         except (BotoCoreError, ClientError) as error:
             print(f"Failed to update {match['id']}: {error}")
@@ -288,6 +344,14 @@ def handler(event, context):
             )
 
     status_code = 500 if any(item["status"] == "error" for item in results) else 200
+    success_count = sum(item["status"] == "success" for item in results)
+    error_count = sum(item["status"] == "error" for item in results)
+    print(
+        "Fetch-results summary:"
+        f" draw_number={resolved_draw_number},"
+        f" success_count={success_count}, error_count={error_count},"
+        f" status_code={status_code}"
+    )
     return {
         "statusCode": status_code,
         "body": json.dumps(
