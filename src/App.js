@@ -620,14 +620,21 @@ export default function App() {
   return (
     <main className="app-shell">
       <header className="app-header">
-        <div>
-          <p className="eyebrow">Stryktips för veckan</p>
-          <h1>Stryktipset</h1>
-          {selectedWeek && (
-            <p className="week-summary">
-              Säsong {selectedWeek.season} · Vecka {selectedWeek.week}
-            </p>
-          )}
+        <div className="brand">
+          <img
+            className="brand-logo"
+            src={`${process.env.PUBLIC_URL}/stryktipset192.png`}
+            alt="Stryktipset"
+          />
+          <div>
+            <p className="eyebrow">Stryktips för veckan</p>
+            <h1>Stryktipset</h1>
+            {selectedWeek && (
+              <p className="week-summary">
+                Säsong {selectedWeek.season} · Vecka {selectedWeek.week}
+              </p>
+            )}
+          </div>
         </div>
         <div className="cost-card" aria-label={`Total kostnad: ${currentCost} kronor`}>
           <span>Total kostnad</span>
