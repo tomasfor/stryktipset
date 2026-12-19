@@ -14,7 +14,7 @@ const backend = defineBackend({
 backend.data.resources.tables.Match.grantWriteData(
   backend.fetchMatchesFunctionHandler.resources.lambda,
 );
-backend.data.resources.tables.Match.grantWriteData(
+backend.data.resources.tables.Match.grantReadWriteData(
   backend.fetchResultsFunctionHandler.resources.lambda,
 );
 
