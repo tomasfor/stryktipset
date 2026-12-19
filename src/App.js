@@ -182,6 +182,16 @@ export const isActiveBetTabDone = (
 export const canMarkActiveBetTabDone = (activeBetTab, cost) =>
   activeBetTab !== "Gemensam" || cost === 192;
 
+export const getLatestWeek = (weeks) => {
+  if (!Array.isArray(weeks) || weeks.length === 0) return null;
+
+  return [...weeks].sort((a, b) => {
+    const seasonComparison = String(b.season).localeCompare(String(a.season));
+    if (seasonComparison !== 0) return seasonComparison;
+    return b.week - a.week;
+  })[0];
+};
+
 export const getGemensamChoiceIndicators = (match, bets, choice) => ({
   tomas: bets[match.id]?.[persons.indexOf("Tomas")] === choice,
   guy: bets[match.id]?.[persons.indexOf("Guy")] === choice,
@@ -249,13 +259,6 @@ export const getBetCopyText = (matches, bets, selectedWeek, activeBetTab) => {
     block.join("")
   );
   return `Min rad:\n${blocks.join(" ")}`;
-};
-
-const getCurrentWeekNumber = () => {
-  const now = new Date();
-  const oneJan = new Date(now.getFullYear(), 0, 1);
-  const numberOfDays = Math.floor((now - oneJan) / (24 * 60 * 60 * 1000));
-  return Math.ceil((now.getDay() + 1 + numberOfDays) / 7);
 };
 
 const getGraphqlErrorMessage = (error) => {
@@ -370,13 +373,7 @@ export default function App() {
       });
 
       setWeeks(uniqueWeeks);
-      const currentWeek = getCurrentWeekNumber();
-      const current = uniqueWeeks.find((w) => w.week === currentWeek);
-      if (current) {
-        setSelectedWeek(current);
-      } else if (uniqueWeeks.length > 0) {
-        setSelectedWeek(uniqueWeeks[0]);
-      }
+      setSelectedWeek(getLatestWeek(uniqueWeeks));
     } catch (error) {
       console.error("Error fetching weeks:", error);
       setLoadError(`Kunde inte hämta veckor: ${getGraphqlErrorMessage(error)}`);

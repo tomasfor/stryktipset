@@ -5,6 +5,7 @@ import App, {
   getCompletedTabId,
   getGemensamChoiceIndicators,
   getBetCopyText,
+  getLatestWeek,
   getMatchResultChoice,
   getWeekKey,
   getPersonalBetChoiceStyle,
@@ -71,6 +72,15 @@ test('requires Gemensam to have a 192 kr cost', () => {
   expect(canMarkActiveBetTabDone('Gemensam', 192)).toBe(true);
   expect(canMarkActiveBetTabDone('Gemensam', 96)).toBe(false);
   expect(canMarkActiveBetTabDone('Tomas', 96)).toBe(true);
+});
+
+test('selects the latest available season and week', () => {
+  expect(getLatestWeek([
+    { season: '2025/26', week: 52 },
+    { season: '2026/27', week: 50 },
+    { season: '2026/27', week: 51 },
+  ])).toEqual({ season: '2026/27', week: 51 });
+  expect(getLatestWeek([])).toBeNull();
 });
 
 test('formats the active bet for copying', () => {
