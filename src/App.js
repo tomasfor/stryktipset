@@ -284,7 +284,7 @@ export default function App() {
   const [copyStatus, setCopyStatus] = useState("");
 
   // Hämtar matcher för vald vecka
-  const fetchMatches = async (weekObj) => {
+  const fetchMatches = useCallback(async (weekObj) => {
     if (!weekObj) return;
     try {
       const res = await API.graphql({
@@ -301,8 +301,8 @@ export default function App() {
       console.error("Error fetching matches:", error);
       setLoadError(`Kunde inte hämta matcher: ${getGraphqlErrorMessage(error)}`);
     }
-  };
-  const fetchBets = async () => {
+  }, []);
+  const fetchBets = useCallback(async () => {
     try {
       const res = await API.graphql({
         query: listBets
@@ -324,9 +324,9 @@ export default function App() {
       console.error("Error fetching bets:", err);
       setLoadError(`Kunde inte hämta tips: ${getGraphqlErrorMessage(err)}`);
     }
-  };
+  }, []);
 
-  const fetchCompletedTabs = async () => {
+  const fetchCompletedTabs = useCallback(async () => {
     try {
       const res = await API.graphql({ query: listCompletedTabs });
       const completedByWeek = {};
@@ -351,7 +351,7 @@ export default function App() {
         `Kunde inte hämta klarmarkeringar: ${getGraphqlErrorMessage(error)}`
       );
     }
-  };
+  }, []);
 
 
   // Hämtar unika veckor+säsonger
@@ -384,14 +384,29 @@ export default function App() {
     fetchWeeks();   // <-- hämta veckorna vid mount
     fetchBets();    // hämta bets
     fetchCompletedTabs();
-  }, [fetchWeeks]);
+  }, [fetchWeeks, fetchBets, fetchCompletedTabs]);
 
-  // När selectedWeek ändras => hämta matcher
+  // När selectedWeek ändras eller en ny data kommer från databasen
   useEffect(() => {
-    if (selectedWeek) {
-      fetchMatches(selectedWeek);
-    }
-  }, [selectedWeek,]);
+    if (!selectedWeek) return undefined;
+
+    fetchMatches(selectedWeek);
+    let refreshInProgress = false;
+    const refreshInterval = window.setInterval(() => {
+      if (refreshInProgress) return;
+
+      refreshInProgress = true;
+      Promise.all([
+        fetchMatches(selectedWeek),
+        fetchBets(),
+        fetchCompletedTabs(),
+      ]).finally(() => {
+        refreshInProgress = false;
+      });
+    }, 5000);
+
+    return () => window.clearInterval(refreshInterval);
+  }, [selectedWeek, fetchMatches, fetchBets, fetchCompletedTabs]);
 
   const handleBet = async (matchId, personIndex, choice) => {
     if (isActiveBetTabDone(completedTabs, selectedWeek, activeBetTab)) return;
